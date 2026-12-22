@@ -255,8 +255,8 @@
     --color-background-muted: oklch(91.8% 0.013 74);
     --color-background-inverted: oklch(19% 0.024 52);
     --color-background-error-inverted: light-dark(#af1320, #be4e49);
-    --color-accent: oklch(41% 0.075 248);
-    --color-accent-muted: oklch(41% 0.075 248 / 0.12);
+    --color-accent: oklch(45% 0.19 264);
+    --color-accent-muted: oklch(45% 0.19 264 / 0.12);
     --color-neutral: oklch(30% 0.03 55 / 0.06);
     --color-overlay: oklch(19% 0.024 52 / 0.55);
     --color-overlay-hover: oklch(30% 0.03 55 / 0.05);
@@ -264,7 +264,7 @@
     --color-text-primary: oklch(19% 0.024 52);
     --color-text-secondary: oklch(47% 0.014 60);
     --color-text-disabled: oklch(64% 0.010 62);
-    --color-text-accent: oklch(41% 0.075 248);
+    --color-text-accent: oklch(45% 0.19 264);
     --color-on-dark: oklch(96% 0.008 76);
     --color-on-light: oklch(19% 0.024 52);
     --color-on-accent: oklch(96% 0.008 76);
@@ -282,7 +282,7 @@
     --color-on-success-muted: light-dark(#00490b, #90ca90);
     --color-on-warning-muted: light-dark(#4b3900, #eec448);
     --color-on-error-muted: light-dark(#76000c, #ffaea7);
-    --color-icon-accent: oklch(41% 0.075 248);
+    --color-icon-accent: oklch(45% 0.19 264);
     --color-icon-primary: oklch(31% 0.018 54);
     --color-icon-secondary: oklch(47% 0.014 60);
     --color-icon-disabled: oklch(64% 0.010 62);

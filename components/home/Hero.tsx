@@ -3,9 +3,9 @@ import { isClosed, spokenRange } from "@/lib/format";
 import type { SiteSettings } from "@/types/content";
 
 /**
- * The page opens the way the showroom does: drawn drapery parts to show a
- * furnished room, full screen, and the head rises over the foot of the
- * photograph. One sentence, two ways in, and the hours in a corner.
+ * The page opens on a furnished room, full screen, the photograph settling in
+ * as the head rises over its foot. One sentence, two ways in, and the hours in
+ * a corner.
  */
 export default function Hero({ site }: { site: SiteSettings }) {
   const { hero } = site;
@@ -29,8 +29,6 @@ export default function Hero({ site }: { site: SiteSettings }) {
         />
       </figure>
       <figure aria-hidden className="absolute inset-0 -z-10 bg-ink/30 lg:hidden" />
-      <figure aria-hidden className="drape drape-left" />
-      <figure aria-hidden className="drape drape-right" />
 
       <section className="frame flex w-full flex-col justify-end gap-10 pt-32 pb-24 lg:flex-row lg:items-end lg:justify-between lg:pb-28">
         <article className="flex max-w-4xl flex-col gap-6">
@@ -39,7 +37,7 @@ export default function Hero({ site }: { site: SiteSettings }) {
           </h1>
           <p className="rise rise-2 hidden max-w-lg text-lg sm:block text-on-ink-2">{hero.subheadline}</p>
           <p className="rise rise-3 flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-            <a href={quoteHref} target="_blank" rel="noopener noreferrer" className="btn btn-on-ink">
+            <a href={quoteHref} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
               {hero.ctaPrimaryLabel}
             </a>
             <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-on-ink text-sm">

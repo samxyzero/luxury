@@ -23,9 +23,9 @@
   --color-ink-2: oklch(31% 0.018 54);
   --color-muted: oklch(47% 0.014 60);
   --color-rule: oklch(81% 0.011 70);
-  --color-accent: oklch(41% 0.075 248);
+  --color-accent: oklch(45% 0.19 264);
   --color-accent-ink: oklch(96% 0.008 76);
-  --color-focus: oklch(50% 0.095 248);
+  --color-focus: oklch(52% 0.2 264);
   --color-card: oklch(97.6% 0.007 82);
   --color-card-edge: oklch(86% 0.012 72);
   --color-pencil: oklch(52% 0.010 62);
@@ -55,6 +55,9 @@
   /* Paper read on the umber ground of the footer. */
   --color-on-ink-2: oklch(94.5% 0.010 76 / 0.72);
   --color-on-ink-rule: oklch(94.5% 0.010 76 / 0.18);
+  /* The footer ground: royal blue taken deep, so paper type reads on it. */
+  --color-royal-deep: oklch(29% 0.13 264);
+  --color-royal-wash: oklch(92.5% 0.026 264);
 }
 
 :root {

@@ -22,7 +22,7 @@ export default function Footer({ site, categories }: FooterProps) {
   const dated = today.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   return (
-    <footer className="on-ink mt-auto">
+    <footer className="on-royal mt-auto">
       <section className="frame grid gap-16 pt-24 pb-20 lg:grid-cols-12 lg:gap-8">
         <article className="flex flex-col gap-8 lg:col-span-4">
           <p className="max-w-md font-display text-3xl leading-tight font-light text-paper">{site.tagline}</p>

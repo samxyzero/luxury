@@ -9,7 +9,7 @@ import type { SiteSettings } from "@/types/content";
  */
 export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
   return (
-    <section aria-labelledby="process-title" className="border-y border-rule bg-paper-2">
+    <section aria-labelledby="process-title" className="bg-royal-wash">
       <section className="frame section-gap">
         <h2 id="process-title" data-reveal="up" className="max-w-3xl">
           One team, first call to final fitting
@@ -21,7 +21,7 @@ export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
               <data value={i + 1} className="num font-display text-7xl leading-none font-light text-accent">
                 0{i + 1}
               </data>
-              <hr data-reveal="line" className={`step-${i + 2} border-ink`} />
+              <hr data-reveal="line" className={`step-${i + 2} border-accent`} />
               <h3 className="text-2xl">{step.title}</h3>
               <p className="text-sm text-ink-2">{step.body}</p>
             </li>
@@ -29,11 +29,11 @@ export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
         </ol>
 
         {stats.length > 0 && (
-          <ul aria-label="The house in figures" className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-rule pt-12 sm:mt-24 lg:grid-cols-4">
+          <ul aria-label="The house in figures" className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-accent/25 pt-12 sm:mt-24 lg:grid-cols-4">
             {stats.map((stat, i) => (
               <li key={stat.id} data-reveal="up" className={`step-${i} flex flex-col-reverse gap-2`}>
                 <small className="text-sm text-muted">{stat.label}</small>
-                <strong className="font-display text-5xl leading-none font-light text-ink sm:text-6xl">
+                <strong className="font-display text-5xl leading-none font-light text-accent sm:text-6xl">
                   <CountUp value={stat.value} className="num" />
                   {stat.suffix}
                 </strong>
