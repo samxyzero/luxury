@@ -30,7 +30,7 @@ export default function RangeBand({ ranges }: { ranges: BandRange[] }) {
                 href={`/products/${item.slug}`}
                 tabIndex={i >= row.length ? -1 : undefined}
                 className={`font-display text-6xl leading-none font-light whitespace-nowrap no-underline sm:text-8xl ${
-                  r === 0 ? "text-ink transition-colors duration-200 hover:text-accent" : "outline-type"
+                  r === 0 ? "text-ink transition-colors duration-200 hover:text-ink-2" : "outline-type"
                 }`}
               >
                 {item.name}

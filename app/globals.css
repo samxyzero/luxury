@@ -192,8 +192,7 @@ html { scroll-padding-top: 5.5rem; }
   &:active { color: var(--color-ink); }
   &[aria-selected="true"] { color: var(--color-ink); }
   &[aria-selected="true"] .index-name { transform: translateX(var(--space-sm)); }
-  &[aria-selected="true"] .index-number,
-  &[aria-selected="true"] .index-name { color: var(--color-accent); }
+  &[aria-selected="true"] .index-number { color: var(--color-accent); }
   &:focus-visible { outline-offset: -2px; }
 }
 
@@ -207,7 +206,7 @@ html { scroll-padding-top: 5.5rem; }
 }
 
 /* The hairline button, drawn in paper for the umber ground. */
-/* The solid button: royal blue with paper type, for the one action that matters. */
+/* The solid button: deep blue with paper type, for the one action that matters. */
 @utility btn-solid {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -215,9 +214,9 @@ html { scroll-padding-top: 5.5rem; }
   &:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 }
 
-/* The footer ground: deep royal blue, paper type. */
-@utility on-royal {
-  background: var(--color-royal-deep);
+/* The footer ground: deep graphite, paper type. */
+@utility on-footer {
+  background: var(--color-footer);
   color: var(--color-paper);
   --color-focus: var(--color-paper);
 }
@@ -455,9 +454,9 @@ html { scroll-padding-top: 5.5rem; }
 }
 @utility outline-type {
   color: transparent;
-  -webkit-text-stroke: 1px var(--color-accent);
+  -webkit-text-stroke: 1px var(--color-ink);
   transition: color var(--dur-short) var(--ease-out);
-  &:hover { color: var(--color-accent); }
+  &:hover { color: var(--color-ink); }
 }
 
 /* ------------------------------------------------------------ hover life */

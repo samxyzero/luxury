@@ -27,7 +27,7 @@ const ink = "oklch(19% 0.024 52)";
 const ink2 = "oklch(31% 0.018 54)";
 const muted = "oklch(47% 0.014 60)";
 const rule = "oklch(81% 0.011 70)";
-const accent = "oklch(45% 0.19 264)";
+const accent = "oklch(36% 0.15 264)";
 const accentInk = "oklch(96% 0.008 76)";
 const focus = "oklch(50% 0.095 248)";
 const error = "oklch(52% 0.19 27)";
@@ -84,7 +84,7 @@ export const atelierTheme = defineTheme({
 
     // The one slate signal, kept under 4% of a screen by the page itself.
     "--color-accent": accent,
-    "--color-accent-muted": "oklch(45% 0.19 264 / 0.12)",
+    "--color-accent-muted": "oklch(36% 0.15 264 / 0.12)",
     "--color-on-accent": accentInk,
     "--color-icon-primary": ink2,
     "--color-icon-secondary": muted,
