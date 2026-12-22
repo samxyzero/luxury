@@ -136,7 +136,7 @@ export default async function ProductDetailPage({
       <JsonLd data={productJsonLd} />
 
       <section aria-labelledby="product-title" className="frame grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-8">
-        <figure className="mat self-start lg:sticky lg:top-8 lg:col-span-6">
+        <figure className="mat self-start lg:sticky lg:top-28 lg:col-span-6">
           <Image
             src={product.image}
             alt={product.name}

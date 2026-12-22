@@ -1,5 +1,5 @@
 /* Hallmark · shape: Photographic (draw 8a37c1) · genre: editorial · theme: Atelier (deal 1/3, seed luxury-furnishing-house-pokhara-e670·3b4088f1·2026-12-22·r0) · redesign: full
- * hero: Poster, the showroom photograph full bleed, head and hours on a paper plate at its base · nav: masthead, the wordmark centred over a rule · footer: letter close, a sign-off and a date
+ * hero: Poster, the showroom photograph full bleed, head and hours on a paper plate at its base · nav: one slim bar held at the top, the name left, the rooms centred, phone and quote list right · footer: letter close, a sign-off and a date
  * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: the ranges as a showroom index, the names set large in the serif and numbered, the chosen one's photograph beside them
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0
  * substitutions: Newsreader for Sentient (self-hosted by next/font, no Fontshare request); the air is still paper with grain (no WebGL field, for speed)
@@ -54,6 +54,9 @@ body {
 /* The paper's own tooth: painted once as the page background, not as a fixed
    overlay, so scrolling never repaints a blended layer. */
 body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
+
+/* Anchored sections land below the bar that stays at the top. */
+html { scroll-padding-top: 5.5rem; }
 
 /* ------------------------------------------------------------- utilities */
 
@@ -290,7 +293,18 @@ body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
    masthead, so the plate at its base (head, sentence, hours, action) is in
    view at 1280 x 800. */
 @utility hero-height {
-  min-height: clamp(34rem, calc(100svh - 13.25rem), 58rem);
+  min-height: clamp(34rem, calc(100svh - 4.5rem), 58rem);
+}
+
+/* The bar at the top: one row, 4 rem on a phone, 4.5 rem from 64 rem up. */
+@utility masthead-height {
+  min-height: 4rem;
+  @media (min-width: 64rem) { min-height: 4.5rem; }
+}
+
+/* The paper with its tooth, for the bar that stays over the page. */
+@utility paper-ground {
+  background: var(--grain) 0 0 / 180px, var(--color-paper);
 }
 
 /* The project viewer's photograph leaves room for its caption and controls. */
@@ -309,5 +323,5 @@ body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
 /* A product photograph on a wide screen stops short of the fold, so the
    name, the facts and the enquiry share the first screen with it. */
 @utility fold-photo {
-  @media (min-width: 64rem) { max-height: calc(100svh - 22rem); }
+  @media (min-width: 64rem) { max-height: calc(100svh - 14rem); }
 }

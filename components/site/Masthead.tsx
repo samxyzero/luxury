@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { MapPin, Menu, Phone } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { HStack, Stack } from "@astryxdesign/core/Stack";
 import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
@@ -22,10 +22,9 @@ function isCurrent(pathname: string, href: string) {
 }
 
 /**
- * A masthead: the house name set large and centred over a rule, the rooms of
- * the site beneath it, and the two things a visitor reaches for on the way in
- * (the street and the phone) above it. Not fixed: it is the top of the page,
- * the way a catalogue's title is the top of its cover.
+ * One slim bar, held at the top of the screen: the house name on the left,
+ * the rooms of the site in the middle, and the phone and the quote list on
+ * the right. A hairline under it, nothing more.
  *
  * Below 64rem the links fold into a drawer from the left.
  */
@@ -41,7 +40,7 @@ export default function Masthead({ site }: { site: SiteChrome }) {
   }
 
   return (
-    <header className="relative z-10">
+    <header className="paper-ground sticky top-0 z-30 border-b border-rule">
       <a
         href="#main"
         className="visually-hidden focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
@@ -49,36 +48,11 @@ export default function Masthead({ site }: { site: SiteChrome }) {
         Skip to content
       </a>
 
-      <ul className="frame hidden items-center justify-between gap-6 pt-4 text-sm text-muted lg:flex">
-        <li>
-          <a
-            href={site.address.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="quiet-link inline-flex min-h-11 items-center gap-2"
-          >
-            <MapPin aria-hidden className="size-4" strokeWidth={1.5} />
-            {site.address.line1}, {site.address.city}
-          </a>
-        </li>
-        <li className="flex items-center gap-8">
-          <a href={`tel:${site.phone}`} className="quiet-link inline-flex min-h-11 items-center gap-2">
-            <Phone aria-hidden className="size-4" strokeWidth={1.5} />
-            <data value={site.phone} className="num">{site.phoneDisplay}</data>
-          </a>
-          <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} />
-        </li>
-      </ul>
-
-      <HStack
-        align="center"
-        gap={4}
-        className="frame justify-between py-4 lg:justify-center lg:pt-2 lg:pb-6"
-      >
+      <HStack align="center" gap={6} className="frame masthead-height justify-between">
         <button
           type="button"
           onClick={() => setIsMenuOpen(true)}
-          className="inline-flex size-11 cursor-pointer items-center justify-center rounded-pill text-ink transition-colors duration-200 hover:bg-paper-2 lg:hidden"
+          className="-ml-3 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill text-ink transition-colors duration-200 hover:bg-paper-2 lg:hidden"
           aria-label="Open the menu"
           aria-haspopup="dialog"
         >
@@ -87,33 +61,44 @@ export default function Masthead({ site }: { site: SiteChrome }) {
 
         <Link
           href="/"
-          className="font-display text-xl font-light tracking-display whitespace-nowrap text-ink no-underline sm:text-3xl lg:text-5xl"
+          className="font-display text-xl font-light tracking-display whitespace-nowrap text-ink no-underline sm:text-2xl"
           aria-label={`${site.businessName}, home`}
         >
           {site.businessName}
         </Link>
 
-        <Stack className="lg:hidden">
-          <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} isCompact />
-        </Stack>
-      </HStack>
+        <nav aria-label="Primary" className="hidden flex-1 lg:block">
+          <ul className="flex items-center justify-center gap-8 text-sm text-ink-2 xl:gap-10">
+            {PRIMARY_NAV.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+                  className="quiet-link inline-flex min-h-11 items-center"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <nav aria-label="Primary" className="frame hidden lg:block">
-        <ul className="flex items-center justify-center gap-10 border-y border-ink py-3 text-sm text-ink-2">
-          {PRIMARY_NAV.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                className="quiet-link inline-flex min-h-11 items-center"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <hr className="frame border-0 border-t border-ink lg:hidden" />
+        <HStack align="center" gap={6} className="-mr-3 text-sm lg:mr-0">
+          <a
+            href={`tel:${site.phone}`}
+            className="quiet-link hidden min-h-11 items-center gap-2 text-ink-2 xl:inline-flex"
+          >
+            <Phone aria-hidden className="size-4" strokeWidth={1.5} />
+            <data value={site.phone} className="num">{site.phoneDisplay}</data>
+          </a>
+          <Stack className="hidden lg:flex">
+            <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} />
+          </Stack>
+          <Stack className="lg:hidden">
+            <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} isCompact />
+          </Stack>
+        </HStack>
+      </HStack>
 
       <Drawer isOpen={isMenuOpen} onOpenChange={setIsMenuOpen} label="Menu" side="start" width={360}>
         <Layout
