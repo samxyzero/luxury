@@ -147,9 +147,9 @@ html { scroll-padding-top: 5.5rem; }
   color: var(--color-ink);
 }
 
-/* Photographs, warm daylight: the owner's pictures and the stand-ins alike. */
+/* Photographs as taken, the owner's pictures and the stand-ins alike: no tint. */
 @utility photo {
-  filter: sepia(0.28) saturate(0.89) contrast(0.94);
+  filter: none;
 }
 
 /* A print on a thin cotton mat with a fine bevel. */

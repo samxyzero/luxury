@@ -4,8 +4,8 @@ interface MapEmbedProps {
 }
 
 /**
- * Google's map, hung like a print: on a mat, warmed a little toward the paper
- * so its greens and blues don't shout. Loaded only when scrolled near.
+ * Google's map, hung like a print: on a mat, in its own colours.
+ * Loaded only when scrolled near.
  */
 export default function MapEmbed({ embedUrl, title }: MapEmbedProps) {
   return (

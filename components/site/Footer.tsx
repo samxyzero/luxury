@@ -17,7 +17,7 @@ const COLUMN_HEAD =
   "font-body text-sm font-normal tracking-normal text-on-ink-2";
 
 /**
- * The page signs off on graphite in four bands: one question with the two
+ * The page signs off on the navy band in four bands: one question with the two
  * ways to answer it; four even columns (the pages, the ranges, how to reach
  * the showroom and its social pages, when it is open); the name set across the full width like a
  * signature; and a quiet bottom line with the year. The bottom right is left

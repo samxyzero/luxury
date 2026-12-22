@@ -80,3 +80,10 @@ test("the public site paints no gradients", () => {
     assert.ok(!/(linear|radial|conic)-gradient\(/.test(code), `${file} has no gradient`);
   }
 });
+
+test("photographs carry no warm sepia tint", () => {
+  for (const f of ["app/globals.css", "app/base.css"]) {
+    const code = readFileSync(new URL(f, root), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!/sepia\(/.test(code), `${f} tints no photograph sepia`);
+  }
+});
