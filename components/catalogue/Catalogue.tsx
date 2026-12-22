@@ -115,7 +115,7 @@ export function CatalogueView({ products, requestedCategory, requestedAudience }
 
   return (
     <section aria-label="Catalogue" className="frame section-gap-b">
-      <section className="flex flex-col gap-6 border-t border-ink pt-6 lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-col gap-6 border-t border-accent pt-6 lg:flex-row lg:items-center lg:justify-between">
         <SegmentedControl
           size="lg"
           value={audience}
@@ -127,19 +127,21 @@ export function CatalogueView({ products, requestedCategory, requestedAudience }
           ))}
         </SegmentedControl>
 
-        <ul aria-label="Category" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <ul aria-label="Category" className="flex flex-wrap items-center gap-2 text-sm">
           {categories.map((category) => (
             <li key={category}>
               <button
                 type="button"
                 onClick={() => chooseCategory(category)}
                 aria-pressed={active === category}
-                className={`quiet-link inline-flex min-h-11 cursor-pointer items-center gap-2 ${
-                  active === category ? "text-ink underline decoration-accent" : "text-ink-2"
+                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 transition-colors duration-200 ${
+                  active === category
+                    ? "border-ink bg-ink text-paper"
+                    : "border-rule text-ink-2 hover:border-ink hover:text-ink"
                 }`}
               >
                 {category === "All" ? "All categories" : category}
-                <data value={countFor(category)} className="num text-muted">
+                <data value={countFor(category)} className={`num ${active === category ? "text-on-ink-2" : "text-muted"}`}>
                   {countFor(category)}
                 </data>
               </button>

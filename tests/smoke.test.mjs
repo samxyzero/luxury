@@ -42,3 +42,18 @@ test("the home page closes on the visit section, with no extra call-to-action ba
   const footer = html.indexOf("<footer");
   assert.ok(visit > 0 && footer > visit, "the visit section comes right before the footer");
 });
+
+test("a product page offers its own WhatsApp bar on phones instead of the floating button", async () => {
+  const { html: catalogue } = await page("/products");
+  const slug = catalogue.match(/href="\/products\/([a-z0-9-]+)"/)?.[1];
+  const { html } = await page(`/products/${slug}`);
+  assert.ok(html.includes('aria-label="Ask about this range"'), "the product page has the ask bar");
+  assert.ok(!html.includes('aria-label="Chat with us on WhatsApp"'), "the floating WhatsApp button is not on product pages");
+  const { html: home } = await page("/");
+  assert.ok(home.includes('aria-label="Chat with us on WhatsApp"'), "the floating WhatsApp button stays everywhere else");
+});
+
+test("catalogue categories are toggle buttons with their state exposed", async () => {
+  const { html } = await page("/products");
+  assert.match(html, /aria-pressed="true"[^>]*>All categories/, "the selected category says it is pressed");
+});

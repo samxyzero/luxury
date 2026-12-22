@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 
 interface WhatsAppButtonProps {
@@ -8,12 +11,15 @@ interface WhatsAppButtonProps {
 /**
  * WhatsApp is how most of the shop's conversations start, so it stays within
  * reach on every page: a small navy tab in the corner, still, with no
- * entrance and no bounce. On a phone it is the icon alone.
+ * entrance and no bounce. On a phone it is the icon alone. A product page
+ * carries its own ask bar on phones, so the button stands aside there.
  */
 export default function WhatsAppButton({
   whatsapp,
   message = "Hi Luxury Enterprises, I'd like to get a quote.",
 }: WhatsAppButtonProps) {
+  const pathname = usePathname();
+  if (pathname.startsWith("/products/")) return null;
   const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
 
   return (

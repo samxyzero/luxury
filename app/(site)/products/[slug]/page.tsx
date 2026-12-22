@@ -143,7 +143,7 @@ export default async function ProductDetailPage({
         aria-labelledby="product-title"
         className="frame grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-8"
       >
-        <figure className="mat self-start lg:sticky lg:top-28 lg:col-span-6">
+        <figure className="mat self-start lg:sticky lg:top-28 lg:col-span-7">
           <ViewTransition
             name={`range-photo-${product.slug}`}
             share="morph"
@@ -156,14 +156,14 @@ export default async function ProductDetailPage({
               height={1500}
               priority
               fetchPriority="high"
-              sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 100vw"
+              sizes="(min-width: 1440px) 800px, (min-width: 1024px) 56vw, 100vw"
               quality={75}
               className="photo fold-photo aspect-4/5 w-full object-cover"
             />
           </ViewTransition>
         </figure>
 
-        <article className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7">
+        <article className="flex flex-col gap-8 lg:col-span-5 lg:col-start-8">
           <Breadcrumb
             trail={[
               { name: "Products", path: "/products" },
@@ -180,7 +180,7 @@ export default async function ProductDetailPage({
             </p>
           </hgroup>
 
-          <p className="dropcap text-lg text-ink-2">{product.description}</p>
+          <p className="text-lg text-ink-2">{product.description}</p>
 
           {highlights.length > 0 && (
             <ul className="ruled text-ink">
@@ -198,7 +198,7 @@ export default async function ProductDetailPage({
                 href={enquire("general enquiry")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn"
+                className="btn btn-solid"
               >
                 <MessageCircle
                   aria-hidden
@@ -233,6 +233,24 @@ export default async function ProductDetailPage({
         </article>
       </section>
 
+      <nav
+        aria-label="Ask about this range"
+        className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-rule bg-paper px-4 py-3 lg:hidden"
+      >
+        <a
+          href={enquire("general enquiry")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-solid min-h-12 flex-1"
+        >
+          <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+          Ask on WhatsApp
+        </a>
+        <a href={`tel:${site.phone}`} aria-label={`Call ${site.phoneDisplay}`} className="round-button shrink-0">
+          <Phone aria-hidden className="size-4" strokeWidth={1.5} />
+        </a>
+      </nav>
+
       {hasSplit && sides.length > 0 && (
         <section
           aria-labelledby="sides-title"
@@ -246,7 +264,7 @@ export default async function ProductDetailPage({
               {sides.map((side) => (
                 <li
                   key={side.key}
-                  className="flex flex-col gap-5 border-t border-ink pt-6"
+                  className="flex flex-col gap-5 border-t border-accent pt-6"
                 >
                   <h3 className="text-2xl">{side.label}</h3>
                   <p className="max-w-prose text-ink-2">{side.summary}</p>

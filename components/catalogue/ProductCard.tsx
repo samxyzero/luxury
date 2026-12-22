@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PinButton from "@/components/site/PinButton";
+import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/content";
 
 interface ProductCardProps {
@@ -58,7 +59,7 @@ export default function ProductCard({
         </ViewTransition>
       </Link>
       <header className="flex flex-col gap-1">
-        <h3 className="text-2xl">
+        <h3 className="text-xl sm:text-2xl">
           <Link href={`/products/${product.slug}`} className="quiet-link">
             {product.name}
           </Link>
@@ -66,6 +67,11 @@ export default function ProductCard({
         <p className="text-sm text-muted">
           {product.category}, for {product.idealFor.toLowerCase()}
         </p>
+        {product.basePrice != null && product.basePrice > 0 && (
+          <p className="text-sm text-ink">
+            From <data value={product.basePrice} className="num">{formatPrice(product.basePrice, product.currency)}</data>
+          </p>
+        )}
       </header>
       <p className="line-clamp-3 text-ink-2">{copy}</p>
       <p className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
