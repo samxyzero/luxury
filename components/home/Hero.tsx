@@ -2,8 +2,9 @@ import Image from "next/image";
 import type { SiteSettings } from "@/types/content";
 
 /**
- * The page opens on a furnished room, full screen, the photograph settling in
- * as the head rises over its foot. One sentence and two ways in.
+ * The page opens on a furnished room, full screen and untinted, the
+ * photograph settling in. The head, one sentence and two ways in sit on a
+ * solid navy panel at its foot, so the type reads without darkening the room.
  */
 export default function Hero({ site }: { site: SiteSettings }) {
   const { hero } = site;
@@ -14,7 +15,7 @@ export default function Hero({ site }: { site: SiteSettings }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="hero-height scrim relative isolate flex overflow-clip on-ink"
+      className="hero-height relative isolate flex overflow-clip on-ink"
     >
       <figure className="absolute inset-0 -z-10">
         <Image
@@ -28,24 +29,20 @@ export default function Hero({ site }: { site: SiteSettings }) {
           className="photo settle object-cover"
         />
       </figure>
-      <figure
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-band/30 lg:hidden"
-      />
 
-      <section className="frame flex w-full flex-col justify-end gap-10 pt-32 pb-24 lg:pb-28">
-        <article className="flex max-w-4xl flex-col gap-6">
-          <hr aria-hidden className="rise rise-1 w-16 border-t-2 border-brass" />
+      <section className="frame flex w-full flex-col justify-end pt-32 pb-16 sm:pb-20 lg:pb-24">
+        <article className="on-band rise flex max-w-3xl flex-col gap-6 p-7 sm:p-10 lg:p-12">
+          <hr aria-hidden className="w-16 border-t-2 border-brass" />
           <h1
             id="hero-title"
-            className="rise rise-1 text-display max-w-none text-paper"
+            className="text-display-s max-w-none text-paper"
           >
             {hero.headline} {hero.highlight}
           </h1>
-          <p className="rise rise-2 hidden max-w-lg text-lg sm:block text-on-ink-2">
+          <p className="hidden max-w-xl text-lg text-on-ink-2 sm:block">
             {hero.subheadline}
           </p>
-          <p className="rise rise-3 flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+          <p className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
             <a
               href={quoteHref}
               target="_blank"

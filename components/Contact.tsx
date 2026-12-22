@@ -212,7 +212,7 @@ export default function Contact({ site, hasHeading = true }: ContactProps) {
           <p className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <button type="submit" disabled={status === "submitting"} className="btn btn-solid">
               <Send aria-hidden className="size-4" strokeWidth={1.5} />
-              {status === "submitting" ? "Sending" : "Send Message"}
+              {status === "submitting" ? "Sending" : "Send message"}
             </button>
             {hasDraft && status !== "submitting" && (
               <button

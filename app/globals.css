@@ -1,12 +1,11 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: custom (by request), navy and gold from the owner-approved design search · redesign: full
- * hero: Ledge, the showroom photograph full bleed under a navy dusk; the head and actions sit low on its left · nav: one slim frosted bar held at the top, the name left, the rooms centred, the quote list and one quote button right · footer: a navy ground with brass hairlines, a get-in-touch band, the links, the giant name
+ * hero: Ledge, the showroom photograph full bleed and untinted; the head and actions on a solid navy panel low on its left · nav: one slim frosted bar held at the top, the name left, the rooms centred, the quote list and one quote button right · footer: a navy ground with brass hairlines, a get-in-touch band, the links, the giant name
  * imagery: the owner's photographs (admin uploads, Unsplash fallbacks), cool and clean · signature: every range drifting past at poster scale as you scroll
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass (tests/contrast.test.mjs) · fold: pass · v2.0.0
- * substitutions: none; Playfair Display and Karla self-hosted by next/font
- * dropped: the paper grain and fibre textures; the warm umber ink; the graphite footer
+ * substitutions: none; type is Playfair Display with Karla, the pairing the owner accepted from the design search, self-hosted by next/font
+ * dropped: every gradient (the hero dusk, the photo-door scrims, the placeholder wash); the paper grain and fibre textures; the warm umber ink; the graphite footer
  * reworded: listed in the hand-off, before and after */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the product photographs are stand-ins until the owner's own replace them */
-/* Hallmark · waive fonts · Playfair Display with Karla · the owner accepted this pairing from the design search for a hotel and home furnishing house; the spec wins over the list of overused first choices */
 /* Hallmark · waive 44c · /products, /projects, /contact and /products/[slug] open on a breadcrumb and a title, then the list, the gallery, the form or the product · inner pages of a shop do their job below a short header; only the home page carries a full-screen hero */
 /* Hallmark · waive 83 · the catalogue grid and the project gallery are the photographs the visitor came to look through · on an index of ranges and of finished rooms the pictures are the content, not decoration */
 /* Hallmark · waive 77 · /products, /projects and /contact hold three or four sections; the product spec table is rows beside a care note · these are working pages a visitor arrives at with one task, not landing strips */
@@ -30,7 +29,6 @@
 
 :root {
   /* Generated paper textures (feTurbulence), never a photograph. */
-  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --hairline-plate: var(--color-paper);
   --hairline-stroke: var(--color-ink-2);
 }
@@ -94,14 +92,6 @@ html { scroll-padding-top: 5.5rem; }
   & > * + * { border-top: var(--rule-hair) solid var(--color-rule); }
 }
 
-@utility dropcap {
-  &::first-letter {
-    float: left;
-    font: var(--serif-small) 3.3em/0.8 var(--font-display);
-    padding: 0.1em 0.1em 0 0;
-    color: var(--color-accent);
-  }
-}
 
 /* The one control: a hairline in ink at 3px that fills ink on hover. */
 @utility btn {
@@ -423,29 +413,6 @@ html { scroll-padding-top: 5.5rem; }
 .rise-now { animation-delay: 80ms; }
 .rise-soon { animation-delay: 220ms; }
 
-/* The hero's dusk: the foot of the photograph darkens so paper type reads. */
-@utility scrim {
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--color-band) 62%, transparent) 0%,
-        color-mix(in oklab, var(--color-band) 25%, transparent) 45%,
-        transparent 70%
-      ),
-      linear-gradient(
-        to top,
-        color-mix(in oklab, var(--color-band) 88%, transparent) 0%,
-        color-mix(in oklab, var(--color-band) 45%, transparent) 38%,
-        transparent 70%
-      );
-  }
-}
 
 /* ------------------------------------------------------ the drifting band */
 
@@ -478,8 +445,8 @@ html { scroll-padding-top: 5.5rem; }
 /* A photograph in a link leans in slowly when pointed at. */
 @utility lean {
   overflow: clip;
-  & img { transition: transform 1200ms var(--ease-out); }
-  &:hover img { transform: scale(1.06); }
+  & img { transition: transform 600ms var(--ease-out); }
+  &:hover img { transform: scale(1.03); }
 }
 
 /* A review or panel arriving after a choice. */

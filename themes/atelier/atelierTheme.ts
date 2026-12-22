@@ -22,7 +22,7 @@ import { neutralTheme } from "@astryxdesign/theme-neutral";
 const paper = "oklch(98.5% 0.004 250)";
 const paper2 = "oklch(96% 0.007 250)";
 const paper3 = "oklch(92.5% 0.010 250)";
-const card = "oklch(100% 0 0)";
+const card = "oklch(99.6% 0.003 250)";
 const ink = "oklch(22% 0.05 262)";
 const ink2 = "oklch(34% 0.04 262)";
 const muted = "oklch(48% 0.03 258)";

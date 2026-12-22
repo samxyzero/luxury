@@ -25,7 +25,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
             <li>
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
                 <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
-                Get a Quote
+                Get a quote
               </a>
             </li>
             <li>
@@ -36,7 +36,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center text-sm">
-                Email Us
+                Email us
               </a>
             </li>
           </ul>

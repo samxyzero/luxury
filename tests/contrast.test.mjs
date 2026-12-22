@@ -72,3 +72,11 @@ test("the Astryx theme repeats the token values", () => {
     assert.deepEqual([Number(m[1]) / 100, Number(m[2]), Number(m[3])], get(role), `theme ${name} matches --color-${role}`);
   }
 });
+
+test("the public site paints no gradients", () => {
+  const sources = ["app/globals.css", "app/base.css", "app/tokens.css"].map((f) => [f, readFileSync(new URL(f, root), "utf8")]);
+  for (const [file, css] of sources) {
+    const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!/(linear|radial|conic)-gradient\(/.test(code), `${file} has no gradient`);
+  }
+});
