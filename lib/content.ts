@@ -1,4 +1,7 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { CONTENT_TAGS } from "@/lib/cache-tags";
 import type {
   SiteSettings,
   Product,
@@ -89,79 +92,100 @@ function isTransient(error: unknown): boolean {
   return TRANSIENT_MESSAGE.test(message);
 }
 
-/**
- * Runs a database read, retrying once on a dropped connection before giving up
- * to the bundled static snapshot. Without the retry a single recycled socket
- * served a visitor stale content for that whole request.
- */
-async function fromDb<T>(
-  label: string,
-  run: () => Promise<T>,
-  fallback: () => T
-): Promise<T> {
-  const attempts = 2;
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    try {
-      return await run();
-    } catch (error) {
-      if (attempt < attempts && isTransient(error)) {
-        console.warn(`[content] ${label}: connection dropped, retrying…`);
-        await new Promise((resolve) => setTimeout(resolve, 150));
-        continue;
-      }
-      console.error(`[content] ${label}: falling back to static content —`, error);
-      return fallback();
-    }
+/** A database read, retried once on a dropped connection. Throws on failure. */
+async function withRetry<T>(label: string, run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (!isTransient(error)) throw error;
+    console.warn(`[content] ${label}: connection dropped, retrying…`);
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    return run();
   }
-  return fallback();
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  return fromDb(
-    "getSiteSettings",
-    async () => {
-      const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
-      if (!row) throw new Error("SiteSettings row not found in database");
-      return mapSiteSettings(row);
-    },
-    () => fallbackSite as SiteSettings
-  );
+/**
+ * How long a cached read may be served before it is fetched again in the
+ * background, as a safety net. Every admin save expires its tag at once
+ * (lib/actions/*), so in practice an edit shows on the next visit.
+ */
+const REVALIDATE_SECONDS = 60 * 60;
+
+/**
+ * Three layers, fastest first:
+ *
+ * 1. React `cache`: one read per request, however many components ask (the
+ *    site layout, the page and generateMetadata all want the settings).
+ * 2. Next's data cache (`unstable_cache`), shared across requests and
+ *    deployments' instances, tagged so an admin save expires exactly what it
+ *    changed. Neon is only woken when something actually changed.
+ * 3. The bundled snapshot in content/fallback, when the database is down.
+ *
+ * The fallback sits outside the cached function on purpose: a failed read
+ * throws through `unstable_cache`, which never stores a throw, so a database
+ * blip can never pin the snapshot into the cache for an hour.
+ */
+function cachedRead<Args extends unknown[], T>(
+  label: string,
+  tags: string[],
+  run: (...args: Args) => Promise<T>,
+  fallback: (...args: Args) => T
+): (...args: Args) => Promise<T> {
+  const fromCache = unstable_cache((...args: Args) => withRetry(label, () => run(...args)), [
+    "content",
+    label,
+  ], {
+    tags,
+    revalidate: REVALIDATE_SECONDS,
+  });
+
+  return cache(async (...args: Args) => {
+    try {
+      return await fromCache(...args);
+    } catch (error) {
+      console.error(`[content] ${label}: falling back to static content —`, error);
+      return fallback(...args);
+    }
+  });
 }
+
+export const getSiteSettings = cachedRead(
+  "getSiteSettings",
+  [CONTENT_TAGS.site],
+  async (): Promise<SiteSettings> => {
+    const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+    if (!row) throw new Error("SiteSettings row not found in database");
+    return mapSiteSettings(row);
+  },
+  () => fallbackSite as SiteSettings
+);
 
 /** Variants always travel with their product, ordered for display. */
 const withVariants = {
   variants: { orderBy: { order: "asc" } },
 } as const;
 
-export async function getProducts(): Promise<Product[]> {
-  return fromDb(
-    "getProducts",
-    async () => {
-      const rows = await prisma.product.findMany({
-        orderBy: { order: "asc" },
-        include: withVariants,
-      });
-      return rows.map((r) => ({ ...r, idealFor: r.idealFor as Product["idealFor"] }));
-    },
-    () => (fallbackProducts as { items: Product[] }).items
-  );
-}
+export const getProducts = cachedRead(
+  "getProducts",
+  [CONTENT_TAGS.products],
+  async (): Promise<Product[]> => {
+    const rows = await prisma.product.findMany({
+      orderBy: { order: "asc" },
+      include: withVariants,
+    });
+    return rows.map((r) => ({ ...r, idealFor: r.idealFor as Product["idealFor"] }));
+  },
+  () => (fallbackProducts as { items: Product[] }).items
+);
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
-  return fromDb(
-    "getProductBySlug",
-    async () => {
-      const row = await prisma.product.findUnique({
-        where: { slug },
-        include: withVariants,
-      });
-      if (!row) return null;
-      return { ...row, idealFor: row.idealFor as Product["idealFor"] };
-    },
-    () =>
-      (fallbackProducts as { items: Product[] }).items.find((p) => p.slug === slug) ?? null
-  );
-}
+/**
+ * One product, found in the cached list rather than with its own query: the
+ * list is already warm from the catalogue, so a product page costs nothing.
+ */
+export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
+  const products = await getProducts();
+  return products.find((p) => p.slug === slug) ?? null;
+});
 
 /**
  * Homepage selection. Falls back to the first `limit` products so the section
@@ -177,7 +201,6 @@ export async function getFeaturedProducts(limit = 4): Promise<Product[]> {
 export async function getProductCategories(): Promise<ProductCategory[]> {
   const products = await getProducts();
   const byName = new Map<string, ProductCategory>();
-
   for (const product of products) {
     const existing = byName.get(product.category);
     if (existing) {
@@ -190,46 +213,40 @@ export async function getProductCategories(): Promise<ProductCategory[]> {
       });
     }
   }
-
   return [...byName.values()];
 }
 
-export async function getServices(): Promise<Service[]> {
-  return fromDb(
-    "getServices",
-    () => prisma.service.findMany({ orderBy: { order: "asc" } }),
-    () => (fallbackServices as { items: Service[] }).items
-  );
-}
+export const getServices = cachedRead(
+  "getServices",
+  [CONTENT_TAGS.services],
+  (): Promise<Service[]> => prisma.service.findMany({ orderBy: { order: "asc" } }),
+  () => (fallbackServices as { items: Service[] }).items
+);
 
-export async function getGallery(): Promise<GalleryItem[]> {
-  return fromDb(
-    "getGallery",
-    () => prisma.galleryItem.findMany({ orderBy: { order: "asc" } }),
-    () => (fallbackGallery as { items: GalleryItem[] }).items
-  );
-}
+export const getGallery = cachedRead(
+  "getGallery",
+  [CONTENT_TAGS.gallery],
+  (): Promise<GalleryItem[]> => prisma.galleryItem.findMany({ orderBy: { order: "asc" } }),
+  () => (fallbackGallery as { items: GalleryItem[] }).items
+);
 
-export async function getReviews(): Promise<Review[]> {
-  return fromDb(
-    "getReviews",
-    () => prisma.review.findMany({ orderBy: { order: "asc" } }),
-    () => (fallbackReviews as { items: Review[] }).items
-  );
-}
+export const getReviews = cachedRead(
+  "getReviews",
+  [CONTENT_TAGS.reviews],
+  (): Promise<Review[]> => prisma.review.findMany({ orderBy: { order: "asc" } }),
+  () => (fallbackReviews as { items: Review[] }).items
+);
 
-export async function getFaqs(): Promise<FaqItem[]> {
-  return fromDb(
-    "getFaqs",
-    () => prisma.faqItem.findMany({ orderBy: { order: "asc" } }),
-    () => (fallbackFaq as { items: FaqItem[] }).items
-  );
-}
+export const getFaqs = cachedRead(
+  "getFaqs",
+  [CONTENT_TAGS.faqs],
+  (): Promise<FaqItem[]> => prisma.faqItem.findMany({ orderBy: { order: "asc" } }),
+  () => (fallbackFaq as { items: FaqItem[] }).items
+);
 
-export async function getPartners(): Promise<Partner[]> {
-  return fromDb(
-    "getPartners",
-    () => prisma.partner.findMany({ orderBy: { order: "asc" } }),
-    () => (fallbackPartners as { items: Partner[] }).items
-  );
-}
+export const getPartners = cachedRead(
+  "getPartners",
+  [CONTENT_TAGS.partners],
+  (): Promise<Partner[]> => prisma.partner.findMany({ orderBy: { order: "asc" } }),
+  () => (fallbackPartners as { items: Partner[] }).items
+);

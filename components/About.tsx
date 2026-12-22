@@ -1,104 +1,116 @@
 import Image from "next/image";
-import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
-import RevealText from "@/components/fx/RevealText";
-import Reveal from "@/components/Reveal";
-import Parallax from "@/components/fx/Parallax";
-import CircleBadge from "@/components/fx/CircleBadge";
-import SectionLink from "@/components/SectionLink";
 import type { SiteSettings } from "@/types/content";
+
+const REASONS = [
+  {
+    title: "Premium quality, always",
+    description: "Every product is chosen for durability, comfort and lasting finish.",
+  },
+  {
+    title: "Trusted by hotels and homes",
+    description: "From family bedrooms to resort suites, our work speaks for itself.",
+  },
+  {
+    title: "Elegant, curated range",
+    description: "Refined fabrics and finishes selected for a genuinely premium feel.",
+  },
+  {
+    title: "On time, every time",
+    description: "Dependable delivery and installation timelines you can plan around.",
+  },
+  {
+    title: "Years of expertise",
+    description: "Deep experience furnishing homes, hotels and commercial projects.",
+  },
+  {
+    title: "End-to-end service",
+    description: "Consultation, delivery and installation handled by one dedicated team.",
+  },
+];
 
 interface AboutProps {
   about: SiteSettings["about"];
-  /** Rendered heading tag — pages pass "h1", sections within a page keep "h2". */
-  as?: "h1" | "h2";
-  footerLink?: { href: string; label: string };
+  stats: SiteSettings["stats"];
+  businessName: string;
 }
 
-export default function About({ about, as: Heading = "h2", footerLink }: AboutProps) {
+/**
+ * The house's own account of itself: the statement paragraph opening on a
+ * slate drop cap beside the showroom print, the figures the owner entered set
+ * as a ruled table (never counted up, never rounded), and the reasons as wall
+ * text.
+ */
+export default function About({ about, stats, businessName }: AboutProps) {
   return (
-    <section id="about" className="bg-void py-20 sm:py-28">
-      <Container>
-        <div className="max-w-4xl">
-          <Eyebrow>{about.eyebrow}</Eyebrow>
-          <RevealText
-            as={Heading}
-            text={about.heading}
-            accent={["Comfort", "Elegance"]}
-            className="lead-tight font-display mt-6 text-[clamp(2.25rem,5.5vw,4.25rem)] font-medium text-balance"
+    <>
+      <section className="frame grid gap-12 section-gap-b lg:grid-cols-12 lg:gap-8">
+        <figure className="mat self-start lg:col-span-5">
+          <Image
+            src={about.image}
+            alt={`An interior furnished by ${businessName}`}
+            width={1000}
+            height={1250}
+            sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw"
+            quality={75}
+            className="photo aspect-4/5 w-full object-cover"
           />
-        </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            {about.yearsExperience} years furnishing homes and hotels across Nepal
+          </figcaption>
+        </figure>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="relative lg:col-span-5">
-            <Parallax distance={70} className="arch aspect-[4/5] w-full">
-              <div className="relative -top-[8%] h-[116%] w-full">
-                <Image
-                  src={about.image}
-                  alt="An interior furnished by Luxury Enterprises"
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                />
-              </div>
-            </Parallax>
+        <article className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+          {about.body.map((paragraph, i) => (
+            <p key={paragraph} className={i === 0 ? "dropcap text-lg text-ink-2" : "text-ink-2"}>
+              {paragraph}
+            </p>
+          ))}
+          <ul className="ruled mt-4 text-ink">
+            {about.highlights.map((item) => (
+              <li key={item} className="py-3">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </section>
 
-            <div className="bg-saffron text-void absolute -right-3 -bottom-8 flex h-28 w-28 items-center justify-center rounded-full sm:-right-6 sm:h-36 sm:w-36">
-              <CircleBadge
-                text={`Est. ${new Date().getFullYear() - about.yearsExperience} · Pokhara`}
-                centre={`${about.yearsExperience}`}
-                className="h-full w-full"
-              />
-            </div>
-          </Reveal>
+      {stats.length > 0 && (
+        <section aria-labelledby="figures-title" className="border-y border-rule bg-paper-2">
+          <section className="frame section-gap-s grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <h2 id="figures-title" className="lg:col-span-4">
+              The trusted name in premium furnishing
+            </h2>
+            <dl className="ruled grid lg:col-span-7 lg:col-start-6">
+              {stats.map((stat) => (
+                <section key={stat.id} className="flex items-baseline justify-between gap-6 py-5">
+                  <dt className="text-ink-2">{stat.label}</dt>
+                  <dd className="num font-display text-4xl font-light text-ink">
+                    {stat.value}
+                    {stat.suffix}
+                  </dd>
+                </section>
+              ))}
+            </dl>
+          </section>
+        </section>
+      )}
 
-          <div className="lg:col-span-7">
-            <Reveal>
-              <div className="space-y-6">
-                {about.body.map((paragraph) => (
-                  <p key={paragraph} className="text-ash text-lg leading-relaxed">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <ul className="border-smoke mt-12 grid border-t sm:grid-cols-2">
-                {about.highlights.map((item, i) => (
-                  <li
-                    key={item}
-                    className="border-smoke flex items-baseline gap-4 border-b py-4"
-                  >
-                    <span className="mono-label text-saffron">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-bone text-sm leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <div className="mt-12 flex items-baseline gap-6">
-                <span className="font-display text-bone text-[5rem] leading-none font-medium">
-                  {about.yearsExperience}
-                  <span className="text-saffron">+</span>
-                </span>
-                <span className="mono-label text-ash max-w-[12rem] leading-snug">
-                  Years furnishing homes &amp; hotels across Nepal
-                </span>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-
-        {footerLink && (
-          <div className="mt-14">
-            <SectionLink href={footerLink.href}>{footerLink.label}</SectionLink>
-          </div>
-        )}
-      </Container>
-    </section>
+      <section aria-labelledby="reasons-title" className="frame section-gap">
+        <h2 id="reasons-title">Why people choose us</h2>
+        <ul className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {REASONS.map((reason) => (
+            <li key={reason.title} className="flex flex-col gap-3 border-t border-ink pt-5">
+              <h3 className="text-2xl">
+                {reason.title === "Years of expertise"
+                  ? `${about.yearsExperience}+ years of expertise`
+                  : reason.title}
+              </h3>
+              <p className="text-ink-2">{reason.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

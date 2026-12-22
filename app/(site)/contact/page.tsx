@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/site/PageHeader";
+import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
-import PageShell from "@/components/PageShell";
-import JsonLd from "@/components/JsonLd";
 import { getSiteSettings, getFaqs } from "@/lib/content";
 import { pageMetadata, faqJsonLd } from "@/lib/seo";
 
@@ -27,12 +27,17 @@ export default async function ContactPage() {
   const [site, faqs] = await Promise.all([getSiteSettings(), getFaqs()]);
 
   return (
-    <PageShell trail={[{ name: "Contact", path: "/contact" }]}>
-      {/* FAQPage schema — keeps the rich-result eligibility the standalone
+    <>
+      {/* FAQPage schema: keeps the rich-result eligibility the standalone
           /faq route had before it was merged in here. */}
       <JsonLd data={faqJsonLd(faqs)} />
-      <Contact site={site} as="h1" />
+      <PageHeader
+        trail={[{ name: "Contact", path: "/contact" }]}
+        title="Let us furnish something beautiful"
+        intro={`Reach out for a quote, a consultation, or simply to visit our showroom on ${site.address.line1}, ${site.address.city}.`}
+      />
+      <Contact site={site} hasHeading={false} />
       <Faq faqs={faqs} />
-    </PageShell>
+    </>
   );
 }

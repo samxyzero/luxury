@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/site/PageHeader";
 import Gallery from "@/components/Gallery";
-import PageShell from "@/components/PageShell";
 import { getGallery } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -27,8 +27,12 @@ export default async function GalleryPage() {
   const items = await getGallery();
 
   return (
-    <PageShell trail={[{ name: "Projects", path: "/projects" }]}>
-      <Gallery items={items} as="h1" />
-    </PageShell>
+    <>
+      <PageHeader
+        trail={[{ name: "Projects", path: "/projects" }]}
+        title="Homes, hotels and resorts we have furnished"
+      />
+      <Gallery items={items} />
+    </>
   );
 }

@@ -30,7 +30,7 @@ export const PROCESS_STEPS = [
   },
   {
     title: "Measure",
-    body: "We measure on site — windows, floors, beds — so nothing is guessed and nothing arrives the wrong size.",
+    body: "We measure the windows, floors and beds on site, so nothing is guessed and nothing arrives the wrong size.",
   },
   {
     title: "Deliver",

@@ -1,0 +1,35 @@
+[
+ {
+  "shape": "Photographic",
+  "theme": "atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "Poster",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "owner photographs, warm treatment",
+  "photos": [],
+  "entry": "plate-in",
+  "fingerprint": "8a37c1",
+  "sections": [
+   "hero",
+   "range rail",
+   "two ranges",
+   "recent work",
+   "process",
+   "reviews",
+   "visit",
+   "footer"
+  ],
+  "signature": "the ranges as fabric sample strips hung on a curtain rail",
+  "waived": [
+   "80",
+   "44c",
+   "83",
+   "77",
+   "39b"
+  ],
+  "prompt": "redo the whole site frontend, professional, sleek premium, caching and local storage, new favicon",
+  "date": "2026-12-22",
+  "mode": "build"
+ }
+]

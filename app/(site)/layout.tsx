@@ -1,8 +1,6 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ScrollProgress from "@/components/ScrollProgress";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import Cursor from "@/components/fx/Cursor";
+import Masthead from "@/components/site/Masthead";
+import Footer from "@/components/site/Footer";
+import WhatsAppButton from "@/components/site/WhatsAppButton";
 import { getSiteSettings, getReviews, getProductCategories } from "@/lib/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxuryenterprises.com.np";
@@ -82,15 +80,20 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ScrollProgress />
-      {/* Mounts itself only where a real pointer exists, so touch devices skip it. */}
-      <Cursor />
-      <Navbar
-        businessName={site.businessName}
-        phoneDisplay={site.phoneDisplay}
-        phone={site.phone}
+      <Masthead
+        site={{
+          businessName: site.businessName,
+          phone: site.phone,
+          phoneDisplay: site.phoneDisplay,
+          whatsapp: site.whatsapp,
+          email: site.email,
+          address: site.address,
+          hours: site.hours,
+        }}
       />
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {children}
+      </main>
       <Footer site={site} categories={categories} />
       <WhatsAppButton whatsapp={site.whatsapp} />
     </>

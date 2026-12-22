@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/site/PageHeader";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
-import PageShell from "@/components/PageShell";
 import { getSiteSettings, getServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,13 +22,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const site = await getSiteSettings();
-  const services = await getServices();
+  const [site, services] = await Promise.all([getSiteSettings(), getServices()]);
 
   return (
-    <PageShell trail={[{ name: "Services", path: "/services" }]}>
-      <Services services={services} as="h1" />
+    <>
+      <PageHeader
+        trail={[{ name: "Services", path: "/services" }]}
+        title="Full-service furnishing, start to finish"
+        intro="We don't just supply furnishings. We guide every step, from first consultation to final installation."
+      />
+      <Services services={services} />
       <Contact site={site} />
-    </PageShell>
+    </>
   );
 }

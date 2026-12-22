@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CONTENT_TAGS } from "@/lib/cache-tags";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifySession } from "@/lib/dal";
@@ -34,6 +35,7 @@ export async function createFaqItem(
     return prismaToFormState(error, "FAQ item");
   }
 
+  updateTag(CONTENT_TAGS.faqs);
   revalidatePath("/", "layout");
   redirect("/admin/faq");
 }
@@ -55,6 +57,7 @@ export async function updateFaqItem(
     return prismaToFormState(error, "FAQ item");
   }
 
+  updateTag(CONTENT_TAGS.faqs);
   revalidatePath("/", "layout");
   redirect("/admin/faq");
 }
@@ -62,5 +65,6 @@ export async function updateFaqItem(
 export async function deleteFaqItem(id: string) {
   await verifySession();
   await prisma.faqItem.delete({ where: { id } });
+  updateTag(CONTENT_TAGS.faqs);
   revalidatePath("/", "layout");
 }

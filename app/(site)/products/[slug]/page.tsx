@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Building2, Check, Home, MapPin, Phone } from "lucide-react";
-import PageShell from "@/components/PageShell";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
+import Breadcrumb from "@/components/site/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
-import Reveal from "@/components/Reveal";
-import Badge from "@/components/ui/Badge";
-import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
-import RevealText from "@/components/fx/RevealText";
-import Parallax from "@/components/fx/Parallax";
+import PinButton from "@/components/site/PinButton";
+import ProductCard from "@/components/catalogue/ProductCard";
+import RecentlyViewed from "@/components/catalogue/RecentlyViewed";
 import { getSiteSettings, getProducts, getProductBySlug } from "@/lib/content";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { truncate } from "@/lib/format";
@@ -108,296 +105,213 @@ export default async function ProductDetailPage({
     },
   };
 
+  const saved = {
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    image: product.image,
+  };
+
+  const sides = [
+    {
+      key: "homes",
+      label: "For homes",
+      summary: product.homesSummary,
+      points: homesPoints,
+      cta: "Enquire for my home",
+      context: "for my home",
+    },
+    {
+      key: "hotels",
+      label: "For hotels, resorts and apartments",
+      summary: product.hotelsSummary,
+      points: hotelsPoints,
+      cta: "Enquire for a property",
+      context: "for a property",
+    },
+  ].filter((side) => side.summary);
+
   return (
-    <PageShell
-      trail={[
-        { name: "Products", path: "/products" },
-        { name: product.name, path: `/products/${product.slug}` },
-      ]}
-    >
+    <>
       <JsonLd data={productJsonLd} />
 
-      <section className="bg-void py-16 sm:py-24">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* The arch again, at product scale — the same frame the hero uses,
-                so a range reads as part of the same collection. */}
-            <Reveal className="lg:col-span-6">
-              <Parallax distance={50} className="arch aspect-[4/5] w-full">
-                <div className="relative -top-[6%] h-[112%] w-full">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 48vw, 100vw"
-                  />
-                </div>
-              </Parallax>
-            </Reveal>
+      <section aria-labelledby="product-title" className="frame grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-8">
+        <figure className="mat self-start lg:sticky lg:top-8 lg:col-span-6">
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={1200}
+            height={1500}
+            priority
+            fetchPriority="high"
+            sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 100vw"
+            quality={75}
+            className="photo fold-photo aspect-4/5 w-full object-cover"
+          />
+        </figure>
 
-            <div className="lg:col-span-6 lg:pt-8">
-              <Eyebrow>{product.category}</Eyebrow>
+        <article className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7">
+          <Breadcrumb
+            trail={[
+              { name: "Products", path: "/products" },
+              { name: product.name, path: `/products/${product.slug}` },
+            ]}
+          />
+          <hgroup className="flex flex-col gap-3">
+            <h1 id="product-title" className="text-display-s">
+              {product.name}
+            </h1>
+            <p className="text-muted">
+              {product.category}, for {product.idealFor.toLowerCase()}.{" "}
+              {product.inStock === false ? "Made to order" : "In stock"}
+            </p>
+          </hgroup>
 
-              <RevealText
-                as="h1"
-                text={product.name}
-                className="lead-tight font-display mt-6 text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium"
-              />
+          <p className="dropcap text-lg text-ink-2">{product.description}</p>
 
-              <Reveal delay={0.12}>
-                <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                  <Badge tone="outline">{product.idealFor}</Badge>
-                  {product.inStock === false ? (
-                    <Badge tone="outline">Made to order</Badge>
-                  ) : (
-                    <Badge tone="saffron">In stock</Badge>
-                  )}
-                </div>
+          {highlights.length > 0 && (
+            <ul className="ruled text-ink">
+              {highlights.map((item) => (
+                <li key={item} className="py-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
 
-                <p className="text-ash mt-7 text-lg leading-relaxed text-pretty">
-                  {product.description}
-                </p>
-
-                {highlights.length > 0 && (
-                  <ul className="border-smoke mt-8 space-y-3 border-t pt-6">
-                    {highlights.map((item) => (
-                      <li key={item} className="text-ash flex items-start gap-3 text-sm">
-                        <Check className="text-saffron mt-0.5 h-4 w-4 shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="mt-10 flex flex-wrap items-center gap-3">
-                  <a
-                    href={enquire("general enquiry")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="Chat"
-                    className="mono-label bg-saffron text-void hover:bg-bone inline-flex items-center gap-2 rounded-full px-7 py-4 transition-colors duration-500"
-                  >
-                    Enquire on WhatsApp
-                  </a>
-                  <a
-                    href={`tel:${site.phone}`}
-                    className="mono-label border-smoke text-bone hover:border-bone inline-flex items-center gap-2 rounded-full border px-7 py-4 transition-colors duration-500"
-                  >
-                    <Phone className="h-4 w-4" />
-                    {site.phoneDisplay}
-                  </a>
-                </div>
-
-                <div className="border-smoke mt-10 border-t pt-6">
-                  <a
-                    href={site.address.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group text-ash hover:text-saffron inline-flex items-center gap-2 text-sm transition-colors duration-300"
-                  >
-                    <MapPin className="text-saffron h-4 w-4" />
-                    See it in our {site.address.city} showroom
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </Container>
+          <section aria-label="Enquire" className="flex flex-col gap-5">
+            <p className="flex flex-wrap items-center gap-4">
+              <a href={enquire("general enquiry")} target="_blank" rel="noopener noreferrer" className="btn">
+                <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+                Enquire on WhatsApp
+              </a>
+              <PinButton range={saved} />
+            </p>
+            <p className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+              <a href={`tel:${site.phone}`} className="link inline-flex items-center gap-2">
+                <Phone aria-hidden className="size-4" strokeWidth={1.5} />
+                <data value={site.phone} className="num">{site.phoneDisplay}</data>
+              </a>
+              <a
+                href={site.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link inline-flex items-center gap-2"
+              >
+                <MapPin aria-hidden className="size-4" strokeWidth={1.5} />
+                See it in our {site.address.city} showroom
+              </a>
+            </p>
+          </section>
+        </article>
       </section>
 
-      {/* The household and trade ranges genuinely differ — spelling that out is
-          the main job of this page for someone deciding which they need. */}
-      {hasSplit && (
-        <section className="bg-char border-smoke border-y py-20 sm:py-28">
-          <Container>
-            <div className="max-w-2xl">
-              <Eyebrow>Two Ranges</Eyebrow>
-              <RevealText
-                as="h2"
-                text="What we stock for homes, and what we stock for properties"
-                accent={["properties"]}
-                className="lead-tight font-display mt-6 text-[clamp(1.9rem,4vw,3rem)] font-medium text-balance"
-              />
-            </div>
-
-            <div className="bg-smoke mt-12 grid gap-px lg:grid-cols-2">
-              {[
-                {
-                  key: "homes",
-                  icon: Home,
-                  label: "For Homes",
-                  accent: "text-saffron",
-                  summary: product.homesSummary,
-                  points: homesPoints,
-                  cta: "Enquire for my home",
-                  context: "for my home",
-                },
-                {
-                  key: "hotels",
-                  icon: Building2,
-                  label: "For Hotels, Resorts & Apartments",
-                  accent: "text-ember",
-                  summary: product.hotelsSummary,
-                  points: hotelsPoints,
-                  cta: "Enquire for a property",
-                  context: "for a property",
-                },
-              ]
-                .filter((col) => col.summary)
-                .map((col, i) => (
-                  <Reveal key={col.key} delay={i * 0.1} className="bg-char p-8 sm:p-10">
-                    <div className="flex items-center gap-3">
-                      <col.icon className={`h-5 w-5 ${col.accent}`} />
-                      <h3 className={`mono-label ${col.accent}`}>{col.label}</h3>
-                    </div>
-
-                    <p className="text-bone/75 mt-5 leading-relaxed">{col.summary}</p>
-
-                    {col.points.length > 0 && (
-                      <ul className="border-smoke mt-7 space-y-3 border-t pt-6">
-                        {col.points.map((point) => (
-                          <li key={point} className="text-ash flex items-start gap-3 text-sm">
-                            <Check className="text-saffron mt-0.5 h-4 w-4 shrink-0" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <a
-                      href={enquire(col.context)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group mono-label border-smoke text-bone hover:border-saffron hover:text-saffron mt-8 inline-flex items-center gap-2 rounded-full border px-5 py-3 transition-colors duration-500"
-                    >
-                      {col.cta}
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {hasSplit && sides.length > 0 && (
+        <section aria-labelledby="sides-title" className="border-y border-rule bg-paper-2">
+          <section className="frame section-gap-s">
+            <h2 id="sides-title">What we stock for homes, and what we stock for properties</h2>
+            <ul className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-8">
+              {sides.map((side) => (
+                <li key={side.key} className="flex flex-col gap-5 border-t border-ink pt-6">
+                  <h3 className="text-2xl">{side.label}</h3>
+                  <p className="max-w-prose text-ink-2">{side.summary}</p>
+                  {side.points.length > 0 && (
+                    <ul className="ruled max-w-md text-ink">
+                      {side.points.map((point) => (
+                        <li key={point} className="py-3">
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="mt-auto pt-2">
+                    <a href={enquire(side.context)} target="_blank" rel="noopener noreferrer" className="link">
+                      {side.cta}
                     </a>
-                  </Reveal>
-                ))}
-            </div>
-          </Container>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </section>
       )}
 
-      {/* Specifications sit on bone: this is the reference part of the page, and
-          it should read like a printed spec sheet rather than more showroom. */}
       {(variants.length > 0 || product.material || product.care) && (
-        <section className="bg-bone text-void py-16 sm:py-24">
-          <Container>
-            <Eyebrow tone="void">Specifications</Eyebrow>
-
-            <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
-              {variants.length > 0 && (
-                <div className="lg:col-span-7">
-                  <h2 className="font-display text-3xl font-medium">Sizes &amp; Options</h2>
-                  <div className="mt-6 overflow-x-auto">
-                    <table className="w-full min-w-[26rem] border-collapse text-left">
-                      <thead>
-                        <tr className="border-void/25 border-b">
-                          {["Option", "Size", "Availability"].map((head) => (
-                            <th
-                              key={head}
-                              scope="col"
-                              className="mono-label text-slate py-3 pr-4"
-                            >
-                              {head}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {variants.map((variant) => (
-                          <tr key={variant.id} className="border-void/12 border-b">
-                            <td className="text-void py-3.5 pr-4 font-medium">
-                              {variant.name}
-                            </td>
-                            <td className="text-slate py-3.5 pr-4 tabular-nums">
-                              {variant.size ?? "—"}
-                            </td>
-                            <td className="py-3.5">
-                              <span
-                                className={`mono-label ${
-                                  variant.inStock ? "text-ember" : "text-slate"
-                                }`}
-                              >
-                                {variant.inStock ? "In stock" : "To order"}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <p className="text-slate mt-4 text-sm">
-                    Custom sizes are available on most ranges — send us the measurements
-                    and we&apos;ll confirm what&apos;s possible.
-                  </p>
-                </div>
+        <section aria-labelledby="specs-title" className="frame section-gap-s grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <h2 id="specs-title" className="visually-hidden">
+            Specifications
+          </h2>
+          {variants.length > 0 && (
+            <section className="lg:col-span-7">
+              <table className="w-full border-collapse text-left">
+                <caption className="pb-4 text-left font-display text-3xl font-light text-ink">
+                  Sizes and options
+                </caption>
+                <thead className="border-b border-ink text-sm text-muted">
+                  <tr>
+                    {["Option", "Size", "Availability"].map((head) => (
+                      <th key={head} scope="col" className="py-3 pr-4 font-normal">
+                        {head}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {variants.map((variant) => (
+                    <tr key={variant.id} className="border-b border-rule">
+                      <th scope="row" className="py-4 pr-4 font-display text-lg font-normal text-ink">
+                        {variant.name}
+                      </th>
+                      <td className="num py-4 pr-4 text-ink-2">{variant.size ?? ""}</td>
+                      <td className={`py-4 ${variant.inStock ? "text-ink" : "text-muted"}`}>
+                        {variant.inStock ? "In stock" : "To order"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {(product.material || product.care) && (
+            <dl className="ruled flex flex-col lg:col-span-4 lg:col-start-9">
+              {product.material && (
+                <section className="flex flex-col gap-2 py-5">
+                  <dt className="text-sm text-muted">Materials and quality</dt>
+                  <dd className="text-ink-2">{product.material}</dd>
+                </section>
               )}
-
-              <div className="space-y-8 lg:col-span-5">
-                {product.material && (
-                  <div>
-                    <h2 className="mono-label text-ember">Materials &amp; Quality</h2>
-                    <p className="text-slate mt-3 leading-relaxed">{product.material}</p>
-                  </div>
-                )}
-                {product.care && (
-                  <div className="border-void/15 border-t pt-8">
-                    <h2 className="mono-label text-ember">Care</h2>
-                    <p className="text-slate mt-3 leading-relaxed">{product.care}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </Container>
+              {product.care && (
+                <section className="flex flex-col gap-2 py-5">
+                  <dt className="text-sm text-muted">Care</dt>
+                  <dd className="text-ink-2">{product.care}</dd>
+                </section>
+              )}
+            </dl>
+          )}
         </section>
       )}
 
       {related.length > 0 && (
-        <section className="bg-void py-20 sm:py-28">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="font-display text-bone text-[clamp(1.9rem,4vw,3rem)] font-medium">
-                More in {product.category}
-              </h2>
-              <Link
-                href="/products"
-                className="group mono-label border-smoke text-bone hover:border-saffron hover:text-saffron inline-flex items-center gap-2 rounded-full border px-6 py-3.5 transition-colors duration-500"
-              >
-                All Products
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item) => (
-                <Link key={item.id} href={`/products/${item.slug}`} className="group block">
-                  <div className="arch bg-char relative aspect-[4/5] overflow-hidden">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    />
-                  </div>
-                  <h3 className="font-display text-bone mt-5 text-xl font-medium">
-                    {item.name}
-                  </h3>
-                  <p className="text-ash mt-2 line-clamp-2 text-sm leading-relaxed">
-                    {item.shortDescription ?? item.description}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </Container>
+        <section aria-labelledby="related-title" className="frame section-gap-s">
+          <header className="flex flex-wrap items-end justify-between gap-4 border-t border-ink pt-6">
+            <h2 id="related-title" className="text-3xl">
+              More in {product.category}
+            </h2>
+            <Link href="/products" className="link text-sm">
+              All Products
+            </Link>
+          </header>
+          <ul className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <li key={item.id} className="flex">
+                <ProductCard product={item} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
-    </PageShell>
+
+      <RecentlyViewed current={saved} />
+    </>
   );
 }

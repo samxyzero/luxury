@@ -1,106 +1,36 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Plus } from "lucide-react";
-import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
-import RevealText from "@/components/fx/RevealText";
-import Reveal from "@/components/Reveal";
-import SectionLink from "@/components/SectionLink";
+import { Collapsible, CollapsibleGroup } from "@astryxdesign/core/Collapsible";
 import type { FaqItem } from "@/types/content";
 
-interface FaqProps {
-  faqs: FaqItem[];
-  /** Rendered heading tag — pages pass "h1", sections within a page keep "h2". */
-  as?: "h1" | "h2";
-  footerLink?: { href: string; label: string };
-}
-
-export default function Faq({ faqs, as: Heading = "h2", footerLink }: FaqProps) {
-  const [open, setOpen] = useState<string | null>(faqs[0]?.id ?? null);
+/**
+ * The questions people ask before they visit, one open at a time (Astryx
+ * Collapsible group), the first open on arrival so the section never reads as
+ * a wall of closed rows.
+ */
+export default function Faq({ faqs }: { faqs: FaqItem[] }) {
+  if (faqs.length === 0) return null;
 
   return (
-    <section id="faq" className="bg-char border-smoke border-t py-20 sm:py-28">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
-              <Eyebrow>FAQ</Eyebrow>
-              <RevealText
-                as={Heading}
-                text="Questions, answered"
-                accent={["answered"]}
-                className="lead-tight font-display mt-6 text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-8">
-            <div className="border-smoke border-t">
-              {faqs.map((faq, i) => {
-                const isOpen = open === faq.id;
-                return (
-                  <Reveal key={faq.id} delay={i * 0.04}>
-                    <div className="border-smoke border-b">
-                      <button
-                        onClick={() => setOpen(isOpen ? null : faq.id)}
-                        aria-expanded={isOpen}
-                        aria-controls={`faq-panel-${faq.id}`}
-                        className="group flex w-full items-center justify-between gap-6 py-6 text-left"
-                      >
-                        <span
-                          className={`font-display text-xl font-medium transition-colors duration-300 sm:text-2xl ${
-                            isOpen ? "text-saffron" : "text-bone group-hover:text-ash"
-                          }`}
-                        >
-                          {faq.question}
-                        </span>
-                        {/* One glyph rotated into the other — no icon swap, so
-                            the transition is continuous. */}
-                        <motion.span
-                          animate={{ rotate: isOpen ? 135 : 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
-                            isOpen
-                              ? "border-saffron text-saffron"
-                              : "border-smoke text-ash"
-                          }`}
-                        >
-                          <Plus className="h-4 w-4" />
-                        </motion.span>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            id={`faq-panel-${faq.id}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-ash max-w-2xl pb-7 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-
-            {footerLink && (
-              <div className="mt-12">
-                <SectionLink href={footerLink.href}>{footerLink.label}</SectionLink>
-              </div>
-            )}
-          </div>
-        </div>
-      </Container>
+    <section id="faq" aria-labelledby="faq-title" className="border-t border-rule bg-paper-2">
+      <section className="frame section-gap grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <h2 id="faq-title" className="lg:col-span-4">
+          Questions, answered
+        </h2>
+        <section className="border-t border-ink lg:col-span-7 lg:col-start-6">
+          <CollapsibleGroup type="single" defaultValue={faqs[0].id} hasDividers density="spacious">
+            {faqs.map((faq) => (
+              <Collapsible
+                key={faq.id}
+                value={faq.id}
+                trigger={<strong className="font-display text-xl font-normal text-ink">{faq.question}</strong>}
+              >
+                <p className="max-w-prose pb-2 text-ink-2">{faq.answer}</p>
+              </Collapsible>
+            ))}
+          </CollapsibleGroup>
+        </section>
+      </section>
     </section>
   );
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/site/PageHeader";
 import About from "@/components/About";
-import WhyChooseUs from "@/components/WhyChooseUs";
 import Partners from "@/components/Partners";
-import PageShell from "@/components/PageShell";
 import { getSiteSettings, getPartners } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,14 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const site = await getSiteSettings();
-  const partners = await getPartners();
+  const [site, partners] = await Promise.all([getSiteSettings(), getPartners()]);
 
   return (
-    <PageShell trail={[{ name: "About", path: "/about" }]}>
-      <About about={site.about} as="h1" />
-      <WhyChooseUs stats={site.stats} />
+    <>
+      <PageHeader trail={[{ name: "About", path: "/about" }]} title={site.about.heading} />
+      <About about={site.about} stats={site.stats} businessName={site.businessName} />
       <Partners partners={partners} />
-    </PageShell>
+    </>
   );
 }

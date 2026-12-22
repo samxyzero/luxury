@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CONTENT_TAGS } from "@/lib/cache-tags";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifySession } from "@/lib/dal";
@@ -44,6 +45,7 @@ export async function createReview(
     return prismaToFormState(error, "review");
   }
 
+  updateTag(CONTENT_TAGS.reviews);
   revalidatePath("/", "layout");
   redirect("/admin/reviews");
 }
@@ -65,6 +67,7 @@ export async function updateReview(
     return prismaToFormState(error, "review");
   }
 
+  updateTag(CONTENT_TAGS.reviews);
   revalidatePath("/", "layout");
   redirect("/admin/reviews");
 }
@@ -72,5 +75,6 @@ export async function updateReview(
 export async function deleteReview(id: string) {
   await verifySession();
   await prisma.review.delete({ where: { id } });
+  updateTag(CONTENT_TAGS.reviews);
   revalidatePath("/", "layout");
 }

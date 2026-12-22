@@ -1,37 +1,39 @@
-import type { Metadata } from "next";
-import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
-import { MotionConfig } from "framer-motion";
+// globals.css first: its @layer line has to name the cascade layers before any
+// Astryx or theme stylesheet does, or Tailwind's preflight and the theme swap
+// ranks (astryx docs styling-libraries/tailwind).
 import "./globals.css";
-import Grain from "@/components/fx/Grain";
+
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Theme } from "@astryxdesign/core/theme";
+import { atelierTheme } from "@/themes/atelier/atelier";
 import { getSiteSettings } from "@/lib/content";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
-  display: "swap",
-});
-
 /**
- * The third voice. Display serif states, sans explains, mono specifies — every
- * measurement, index number and micro-label on the site is set in it, which is
- * what keeps the decorative type from reading as the whole personality.
+ * Two faces. Newsreader, light, for every head and statement: it stands in for
+ * the Atelier theme's Sentient, which only ships from Fontshare's CDN, while
+ * next/font self-hosts this one at build time so the first paint makes no
+ * third-party request. Hanken Grotesk for everything a visitor reads.
  */
-const jet = JetBrains_Mono({
-  variable: "--font-jet",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
   display: "swap",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxuryenterprises.com.np";
+
+export const viewport: Viewport = {
+  themeColor: "#f0ebe2",
+  colorScheme: "light",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
@@ -70,9 +72,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description: site.metaDescription,
       images: [site.hero.image],
     },
-    icons: {
-      icon: "/favicon.ico",
-    },
+    // app/icon.svg, app/favicon.ico and app/apple-icon.png are picked up by
+    // file convention; nothing to declare here.
   };
 }
 
@@ -80,19 +81,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${fraunces.variable} ${jet.variable} h-full antialiased`}
+      // The Atelier Astryx theme is scoped to this attribute. Setting it on
+      // <html> rather than relying on <Theme>'s own wrapper is what makes the
+      // page's --color-accent, --color-error and --color-success resolve to
+      // Atelier values at the root too, where Astryx's core stylesheet would
+      // otherwise seed its own blue (see themes/atelier/atelierTheme.ts).
+      data-astryx-theme="atelier"
+      data-theme="light"
+      className={`${newsreader.variable} ${hanken.variable}`}
     >
-      <body className="bg-void text-bone flex min-h-full flex-col">
-        {/* Every heading and section on the site enters from behind a clipping
-            mask, and framer-motion renders that starting transform into the
-            server HTML. With scripting off nothing ever animates it back, so
-            the page would ship its content invisible. This neutralises the
-            entrance in that case — no animation, but everything readable. */}
-        <noscript>
-          <style>{`.mask-line > *, [data-reveal] { transform: none !important; opacity: 1 !important; }`}</style>
-        </noscript>
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
-        <Grain />
+      <body>
+        <Theme theme={atelierTheme} mode="light">
+          {children}
+        </Theme>
       </body>
     </html>
   );

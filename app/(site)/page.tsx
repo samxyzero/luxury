@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import Ribbon from "@/components/home/Ribbon";
-import DualPath from "@/components/home/DualPath";
-import Ledger from "@/components/home/Ledger";
-import FeaturedProducts from "@/components/home/FeaturedProducts";
-import ProcessSteps from "@/components/home/ProcessSteps";
-import GalleryMosaic from "@/components/home/GalleryMosaic";
-import AboutStrip from "@/components/home/AboutStrip";
-import ReviewsStrip from "@/components/home/ReviewsStrip";
-import CtaBand from "@/components/home/CtaBand";
-import {
-  getSiteSettings,
-  getProducts,
-  getFeaturedProducts,
-  getProductCategories,
-  getGallery,
-  getReviews,
-  getPartners,
-} from "@/lib/content";
+import Hero from "@/components/home/Hero";
+import RangeRail from "@/components/home/RangeRail";
+import TwoRanges from "@/components/home/TwoRanges";
+import RecentWork from "@/components/home/RecentWork";
+import Process from "@/components/home/Process";
+import Reviews from "@/components/home/Reviews";
+import Visit from "@/components/home/Visit";
+import { getSiteSettings, getProducts, getFeaturedProducts, getGallery, getReviews } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,41 +21,41 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+/**
+ * The page a visitor uses to decide to come in: the showroom photograph with
+ * the hours and the street, the ranges as sample strips, the two sides of the
+ * business, the latest room, how the work runs, what customers said, and the
+ * visit itself. Photographs and paper alternate; no two photograph-led
+ * sections touch.
+ */
 export default async function Home() {
-  const [site, products, featured, categories, gallery, reviews, partners] =
-    await Promise.all([
-      getSiteSettings(),
-      getProducts(),
-      getFeaturedProducts(6),
-      getProductCategories(),
-      getGallery(),
-      getReviews(),
-      getPartners(),
-    ]);
+  const [site, products, featured, gallery, reviews] = await Promise.all([
+    getSiteSettings(),
+    getProducts(),
+    getFeaturedProducts(6),
+    getGallery(),
+    getReviews(),
+  ]);
 
   return (
     <>
-      <Hero
-        hero={site.hero}
-        whatsapp={site.whatsapp}
-        mapsUrl={site.address.mapsUrl}
-        location={`${site.address.line1}, ${site.address.city}`}
+      <Hero site={site} />
+      <RangeRail
+        total={products.length}
+        ranges={featured.map((p) => ({
+          slug: p.slug,
+          name: p.name,
+          category: p.category,
+          idealFor: p.idealFor,
+          summary: p.shortDescription ?? p.description,
+          image: p.image,
+        }))}
       />
-
-      {/* Tone and layout shape alternate deliberately down the page — dark
-          composition, saffron sliver, full-bleed fork, a section of daylight,
-          a pinned horizontal rail, a stacking deck — so no two consecutive
-          blocks are the same shape and the scroll never settles into a rhythm
-          the visitor can stop looking at. */}
-      <Ribbon items={categories.map((c) => c.name)} />
-      <DualPath />
-      <Ledger stats={site.stats} partners={partners} />
-      <FeaturedProducts products={featured} total={products.length} />
-      <ProcessSteps />
-      <GalleryMosaic items={gallery} />
-      <AboutStrip about={site.about} />
-      <ReviewsStrip reviews={reviews.slice(0, 3)} mapsUrl={site.address.mapsUrl} />
-      <CtaBand site={site} />
+      <TwoRanges />
+      <RecentWork items={gallery.slice(0, 3)} />
+      <Process />
+      <Reviews reviews={reviews} mapsUrl={site.address.mapsUrl} />
+      <Visit site={site} />
     </>
   );
 }

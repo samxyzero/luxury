@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CONTENT_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
 import { verifySession } from "@/lib/dal";
 import { zodToFormState, prismaToFormState, type FormState } from "@/lib/actions/form-errors";
@@ -156,6 +157,7 @@ export async function updateSettings(
     return prismaToFormState(error, "site settings");
   }
 
+  updateTag(CONTENT_TAGS.site);
   revalidatePath("/", "layout");
   return { success: true };
 }

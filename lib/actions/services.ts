@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CONTENT_TAGS } from "@/lib/cache-tags";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifySession } from "@/lib/dal";
@@ -41,6 +42,7 @@ export async function createService(
     return prismaToFormState(error, "service");
   }
 
+  updateTag(CONTENT_TAGS.services);
   revalidatePath("/", "layout");
   redirect("/admin/services");
 }
@@ -62,6 +64,7 @@ export async function updateService(
     return prismaToFormState(error, "service");
   }
 
+  updateTag(CONTENT_TAGS.services);
   revalidatePath("/", "layout");
   redirect("/admin/services");
 }
@@ -69,5 +72,6 @@ export async function updateService(
 export async function deleteService(id: string) {
   await verifySession();
   await prisma.service.delete({ where: { id } });
+  updateTag(CONTENT_TAGS.services);
   revalidatePath("/", "layout");
 }

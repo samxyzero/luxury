@@ -30,3 +30,17 @@ export function truncate(text: string, max: number): string {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
+
+/**
+ * "Sunday – Friday" → "Sunday to Friday", "8:30 AM – 7:30 PM" → "8:30 AM to
+ * 7:30 PM". Hours are typed in the admin with dashes; the site reads them out
+ * in words, the way the shop would say them.
+ */
+export function spokenRange(text: string): string {
+  return text.replace(/\s*[–—]\s*/g, " to ");
+}
+
+/** True for an hours row the shop is shut. */
+export function isClosed(time: string): boolean {
+  return /closed/i.test(time);
+}

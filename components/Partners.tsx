@@ -1,32 +1,19 @@
-import Container from "@/components/ui/Container";
-import Marquee from "@/components/fx/Marquee";
 import type { Partner } from "@/types/content";
 
-interface PartnersProps {
-  partners: Partner[];
-}
-
-export default function Partners({ partners }: PartnersProps) {
+/** The brands the shop works with, named in a line of text rather than a logo wall. */
+export default function Partners({ partners }: { partners: Partner[] }) {
   if (partners.length === 0) return null;
 
   return (
-    <section className="bg-void border-smoke border-t py-16 sm:py-20">
-      <Container>
-        <p className="mono-label text-slate text-center">Brands We Work With</p>
-      </Container>
-
-      {/* Scrolled rather than wrapped, so the row stays balanced however many
-          names the supplier list happens to hold. */}
-      <Marquee duration={38} className="mt-8">
+    <section aria-labelledby="partners-title" className="frame section-gap-b">
+      <h2 id="partners-title" className="font-body text-sm font-normal tracking-normal text-muted">
+        Brands we work with
+      </h2>
+      <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 border-t border-rule pt-6 font-display text-2xl font-light text-ink">
         {partners.map((partner) => (
-          <span
-            key={partner.id}
-            className="font-display text-ash/40 shrink-0 px-8 text-2xl font-medium sm:text-3xl"
-          >
-            {partner.name}
-          </span>
+          <li key={partner.id}>{partner.name}</li>
         ))}
-      </Marquee>
+      </ul>
     </section>
   );
 }
