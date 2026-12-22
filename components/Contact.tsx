@@ -88,7 +88,7 @@ export default function Contact({ site, hasHeading = true }: ContactProps) {
   return (
     <section aria-labelledby={hasHeading ? "contact-title" : undefined} aria-label={hasHeading ? undefined : "Contact"} className="frame section-gap-b">
       {hasHeading && (
-        <header className="grid gap-6 border-t border-ink pt-10 lg:grid-cols-12 lg:items-end">
+        <header className="grid gap-6 border-t border-accent pt-10 lg:grid-cols-12 lg:items-end">
           <h2 id="contact-title" className="lg:col-span-7">
             Let us furnish something beautiful
           </h2>
@@ -210,7 +210,7 @@ export default function Contact({ site, hasHeading = true }: ContactProps) {
           />
 
           <p className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button type="submit" disabled={status === "submitting"} className="btn">
+            <button type="submit" disabled={status === "submitting"} className="btn btn-solid">
               <Send aria-hidden className="size-4" strokeWidth={1.5} />
               {status === "submitting" ? "Sending" : "Send Message"}
             </button>

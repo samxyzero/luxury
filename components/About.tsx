@@ -61,7 +61,7 @@ export default function About({ about, stats, businessName }: AboutProps) {
 
         <article className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
           {about.body.map((paragraph, i) => (
-            <p key={paragraph} className={i === 0 ? "dropcap text-lg text-ink-2" : "text-ink-2"}>
+            <p key={paragraph} className={i === 0 ? "text-lg text-ink" : "text-ink-2"}>
               {paragraph}
             </p>
           ))}
@@ -76,16 +76,16 @@ export default function About({ about, stats, businessName }: AboutProps) {
       </section>
 
       {stats.length > 0 && (
-        <section aria-labelledby="figures-title" className="border-y border-rule bg-paper-2">
+        <section aria-labelledby="figures-title" className="on-band">
           <section className="frame section-gap-s grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <h2 id="figures-title" className="lg:col-span-4">
+            <h2 id="figures-title" className="text-paper lg:col-span-4">
               The trusted name in premium furnishing
             </h2>
-            <dl className="ruled grid lg:col-span-7 lg:col-start-6">
+            <dl className="ruled-on-ink grid lg:col-span-7 lg:col-start-6">
               {stats.map((stat) => (
                 <section key={stat.id} className="flex items-baseline justify-between gap-6 py-5">
-                  <dt className="text-ink-2">{stat.label}</dt>
-                  <dd className="num font-display text-4xl font-normal text-ink">
+                  <dt className="text-on-ink-2">{stat.label}</dt>
+                  <dd className="num font-display text-4xl font-normal text-brass">
                     {stat.value}
                     {stat.suffix}
                   </dd>
@@ -100,7 +100,7 @@ export default function About({ about, stats, businessName }: AboutProps) {
         <h2 id="reasons-title">Why people choose us</h2>
         <ul className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {REASONS.map((reason) => (
-            <li key={reason.title} className="flex flex-col gap-3 border-t border-ink pt-5">
+            <li key={reason.title} data-reveal="up" className="flex flex-col gap-3 border-t border-accent pt-5">
               <h3 className="text-2xl">
                 {reason.title === "Years of expertise"
                   ? `${about.yearsExperience}+ years of expertise`

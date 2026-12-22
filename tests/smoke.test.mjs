@@ -67,3 +67,14 @@ test("services are numbered, one row each", async () => {
   const html = (await page("/services")).html.replaceAll("<!-- -->", "");
   assert.match(html, /<data value="1"[^>]*>01<\/data>/, "the first service is numbered 01");
 });
+
+test("the about page sets its figures on the navy band", async () => {
+  const { html } = await page("/about");
+  assert.match(html, /aria-labelledby="figures-title" class="[^"]*\bon-band\b/, "the figures section stands on the navy band");
+});
+
+test("the contact form keeps its labelled fields and the FAQ follows", async () => {
+  const { html } = await page("/contact");
+  for (const label of ["Name", "Phone", "Email", "Message"]) assert.ok(html.includes(`>${label}<`), `the ${label} field keeps its label`);
+  assert.ok(html.indexOf('id="faq-title"') > html.indexOf("Send a message"), "the FAQ follows the form");
+});

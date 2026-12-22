@@ -17,7 +17,7 @@ export default function Faq({ faqs }: { faqs: FaqItem[] }) {
         <h2 id="faq-title" className="lg:col-span-4">
           Questions, answered
         </h2>
-        <section className="border-t border-ink lg:col-span-7 lg:col-start-6">
+        <section className="border-t border-accent lg:col-span-7 lg:col-start-6">
           <CollapsibleGroup type="single" defaultValue={faqs[0].id} hasDividers density="spacious">
             {faqs.map((faq) => (
               <Collapsible
