@@ -431,8 +431,8 @@ html { scroll-padding-top: 5.5rem; }
 
 /* Range names drift sideways as the band crosses the screen, tied to the
    scroll (no loop, no timer). Browsers without scroll timelines show it still. */
-@keyframes drift-left { from { transform: translateX(0); } to { transform: translateX(-30%); } }
-@keyframes drift-right { from { transform: translateX(-30%); } to { transform: translateX(0); } }
+@keyframes drift-left { from { transform: translateX(0); } to { transform: translateX(-20%); } }
+@keyframes drift-right { from { transform: translateX(-20%); } to { transform: translateX(0); } }
 @utility drift-left {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -443,7 +443,7 @@ html { scroll-padding-top: 5.5rem; }
   }
 }
 @utility drift-right {
-  transform: translateX(-30%);
+  transform: translateX(-20%);
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       animation: drift-right linear both;
@@ -451,12 +451,6 @@ html { scroll-padding-top: 5.5rem; }
       animation-range: cover;
     }
   }
-}
-@utility outline-type {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-ink);
-  transition: color var(--dur-short) var(--ease-out);
-  &:hover { color: var(--color-ink); }
 }
 
 /* ------------------------------------------------------------ hover life */
