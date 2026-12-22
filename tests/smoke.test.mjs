@@ -57,3 +57,13 @@ test("catalogue categories are toggle buttons with their state exposed", async (
   const { html } = await page("/products");
   assert.match(html, /aria-pressed="true"[^>]*>All categories/, "the selected category says it is pressed");
 });
+
+test("the projects filter shows how many rooms each kind holds", async () => {
+  const html = (await page("/projects")).html.replaceAll("<!-- -->", "");
+  assert.match(html, /aria-pressed="true"[^>]*>All projects<data[^>]*>\d+<\/data>/, "the selected filter carries its count");
+});
+
+test("services are numbered, one row each", async () => {
+  const html = (await page("/services")).html.replaceAll("<!-- -->", "");
+  assert.match(html, /<data value="1"[^>]*>01<\/data>/, "the first service is numbered 01");
+});

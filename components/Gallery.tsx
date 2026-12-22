@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
+import FilterPills from "@/components/site/FilterPills";
 import type { GalleryItem } from "@/types/content";
 
-/** Wide, narrow, narrow, wide: no two prints side by side at one size. */
-const SPAN = ["md:col-span-2", "md:col-span-1", "md:col-span-1", "md:col-span-2"] as const;
+/** The first print spans the row; the rest hang two to a row. */
+const spanFor = (i: number) => (i === 0 ? "md:col-span-2" : "md:col-span-1");
 
 /**
  * The projects as hung prints on mats, filtered by kind of room, each opening
@@ -30,26 +31,22 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <section aria-label="Projects" className="frame section-gap-b">
-      <ul aria-label="Kind of room" className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink pt-4 text-sm">
-        {categories.map((category) => (
-          <li key={category}>
-            <button
-              type="button"
-              onClick={() => setActive(category)}
-              aria-pressed={active === category}
-              className={`quiet-link inline-flex min-h-11 cursor-pointer items-center ${
-                active === category ? "text-ink underline decoration-accent" : "text-ink-2"
-              }`}
-            >
-              {category === "All" ? "All projects" : category}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <section className="border-t border-accent pt-6">
+        <FilterPills
+          label="Kind of room"
+          value={active}
+          onChange={setActive}
+          options={categories.map((category) => ({
+            value: category,
+            label: category === "All" ? "All projects" : category,
+            count: category === "All" ? items.length : items.filter((item) => item.category === category).length,
+          }))}
+        />
+      </section>
 
-      <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+      <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {visible.map((item, i) => (
-          <li key={item.id} className={`flex ${SPAN[i % SPAN.length]}`}>
+          <li key={item.id} className={`flex ${spanFor(i)}`}>
             <figure className="flex w-full flex-col">
               <button
                 type="button"
@@ -62,16 +59,14 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
                   alt={item.caption}
                   width={1200}
                   height={800}
-                  sizes={SPAN[i % SPAN.length] === "md:col-span-2" ? "(min-width: 768px) 62vw, 100vw" : "(min-width: 768px) 30vw, 100vw"}
+                  sizes={i === 0 ? "(min-width: 1440px) 1300px, 100vw" : "(min-width: 1440px) 650px, (min-width: 768px) 46vw, 100vw"}
                   quality={75}
                   priority={i < 2}
-                  className={`photo w-full object-cover ${
-                    SPAN[i % SPAN.length] === "md:col-span-2" ? "aspect-3/2" : "aspect-4/3 md:aspect-auto md:h-full"
-                  }`}
+                  className={`photo w-full object-cover ${i === 0 ? "aspect-4/3 md:aspect-2/1" : "aspect-4/3"}`}
                 />
               </button>
-              <figcaption className="mt-3 flex flex-col">
-                <strong className="font-display text-lg font-normal text-ink">{item.caption}</strong>
+              <figcaption className="mt-4 flex flex-col gap-1">
+                <strong className="font-display text-xl font-normal text-ink">{item.caption}</strong>
                 <small className="text-sm text-muted">{item.category}</small>
               </figcaption>
             </figure>

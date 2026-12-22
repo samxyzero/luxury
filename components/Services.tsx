@@ -26,22 +26,28 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 /**
- * What the shop does, as a ruled list: one service a row, its icon in the
- * muted ink, the name in the small serif, what it covers beside it.
+ * What the shop does, as a ruled list: one service a row, numbered in bronze
+ * Playfair, the name with the icon the admin chose for it, what it covers
+ * beside it.
  */
 export default function Services({ services }: { services: Service[] }) {
   return (
-    <ul className="frame ruled section-gap-b">
-      {services.map((service) => {
+    <ol className="frame ruled section-gap-b">
+      {services.map((service, i) => {
         const Icon = ICONS[service.icon] ?? Home;
         return (
-          <li key={service.id} className="grid gap-4 py-10 md:grid-cols-12 md:gap-8">
-            <Icon aria-hidden className="size-5 text-muted md:col-span-1 md:mt-2" strokeWidth={1.5} />
-            <h2 className="text-3xl md:col-span-4">{service.title}</h2>
-            <p className="max-w-prose text-ink-2 md:col-span-6 md:col-start-7">{service.description}</p>
+          <li key={service.id} data-reveal="up" className="grid gap-4 py-10 md:grid-cols-12 md:gap-8 md:py-12">
+            <data value={i + 1} className="num font-display text-5xl leading-none text-accent md:col-span-2">
+              {String(i + 1).padStart(2, "0")}
+            </data>
+            <h2 className="flex items-start gap-3 text-3xl md:col-span-5">
+              <Icon aria-hidden className="mt-2 size-5 shrink-0 text-muted" strokeWidth={1.5} />
+              {service.title}
+            </h2>
+            <p className="max-w-prose text-ink-2 md:col-span-5 md:col-start-8">{service.description}</p>
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }

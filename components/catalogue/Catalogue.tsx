@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import ProductCard from "@/components/catalogue/ProductCard";
 import { STORAGE_KEYS, isRangeSide, useStored, type RangeSide } from "@/lib/storage";
+import FilterPills from "@/components/site/FilterPills";
 import type { Product } from "@/types/content";
 
 type Audience = "all" | RangeSide;
@@ -127,27 +128,16 @@ export function CatalogueView({ products, requestedCategory, requestedAudience }
           ))}
         </SegmentedControl>
 
-        <ul aria-label="Category" className="flex flex-wrap items-center gap-2 text-sm">
-          {categories.map((category) => (
-            <li key={category}>
-              <button
-                type="button"
-                onClick={() => chooseCategory(category)}
-                aria-pressed={active === category}
-                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 transition-colors duration-200 ${
-                  active === category
-                    ? "border-ink bg-ink text-paper"
-                    : "border-rule text-ink-2 hover:border-ink hover:text-ink"
-                }`}
-              >
-                {category === "All" ? "All categories" : category}
-                <data value={countFor(category)} className={`num ${active === category ? "text-on-ink-2" : "text-muted"}`}>
-                  {countFor(category)}
-                </data>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <FilterPills
+          label="Category"
+          value={active}
+          onChange={chooseCategory}
+          options={categories.map((category) => ({
+            value: category,
+            label: category === "All" ? "All categories" : category,
+            count: countFor(category),
+          }))}
+        />
       </section>
 
       <p aria-live="polite" className="mt-6 text-sm text-muted">
