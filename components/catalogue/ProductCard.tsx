@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PinButton from "@/components/site/PinButton";
@@ -20,7 +21,11 @@ interface ProductCardProps {
  * object in ink, what it is for in muted), a line of copy, and the two things
  * to do with it.
  */
-export default function ProductCard({ product, audience = "all", isAboveFold }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  audience = "all",
+  isAboveFold,
+}: ProductCardProps) {
   const copy =
     (audience === "homes" ? product.homesSummary : null) ??
     (audience === "hotels" ? product.hotelsSummary : null) ??
@@ -28,18 +33,29 @@ export default function ProductCard({ product, audience = "all", isAboveFold }: 
     product.description;
 
   return (
-    <article className="flex flex-col gap-5">
-      <Link href={`/products/${product.slug}`} className="mat block" tabIndex={-1} aria-hidden>
-        <Image
-          src={product.image}
-          alt=""
-          width={640}
-          height={800}
-          sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
-          quality={75}
-          priority={isAboveFold}
-          className="photo aspect-4/5 w-full object-cover"
-        />
+    <article data-reveal="up" className="flex flex-col gap-5">
+      <Link
+        href={`/products/${product.slug}`}
+        className="mat lean block"
+        tabIndex={-1}
+        aria-hidden
+      >
+        <ViewTransition
+          name={`range-photo-${product.slug}`}
+          share="morph"
+          default="none"
+        >
+          <Image
+            src={product.image}
+            alt=""
+            width={640}
+            height={800}
+            sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+            quality={75}
+            priority={isAboveFold}
+            className="photo aspect-4/5 w-full object-cover"
+          />
+        </ViewTransition>
       </Link>
       <header className="flex flex-col gap-1">
         <h3 className="text-2xl">
@@ -58,7 +74,12 @@ export default function ProductCard({ product, audience = "all", isAboveFold }: 
         </Link>
         <PinButton
           look="link"
-          range={{ slug: product.slug, name: product.name, category: product.category, image: product.image }}
+          range={{
+            slug: product.slug,
+            name: product.name,
+            category: product.category,
+            image: product.image,
+          }}
         />
       </p>
     </article>

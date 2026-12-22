@@ -1,12 +1,11 @@
 /* Hallmark · shape: Photographic (draw 8a37c1) · genre: editorial · theme: Atelier (deal 1/3, seed luxury-furnishing-house-pokhara-e670·3b4088f1·2026-12-22·r0) · redesign: full
- * hero: Poster, the showroom photograph full bleed, head and hours on a paper plate at its base · nav: one slim bar held at the top, the name left, the rooms centred, phone and quote list right · footer: letter close, a sign-off and a date
- * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: the ranges as a showroom index, the names set large in the serif and numbered, the chosen one's photograph beside them
+ * hero: Ledge, drapery parts on the showroom photograph full bleed; the head and actions sit low on its left over a dusk, the hours on the right · nav: one slim bar held at the top, the name left, the rooms centred, phone and quote list right · footer: letter close, a sign-off and a date
+ * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: the drapery that parts to open the page, and every range drifting past at poster scale as you scroll
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0
  * substitutions: Newsreader for Sentient (self-hosted by next/font, no Fontshare request); the air is still paper with grain (no WebGL field, for speed)
- * dropped: home Ribbon marquee (motion that loops); home Ledger figures and the CtaBand band (draw leaves out Figures and Band; the figures stay on /about); Cursor, Grain overlay, Magnetic, Parallax, ScrollProgress (decoration)
+ * dropped: the looping Ribbon marquee (the names now drift only with the scroll); the CtaBand band; the house figures moved under the process, counting up once; Cursor, Grain overlay, Magnetic, Parallax, ScrollProgress (decoration)
  * reworded: listed in the hand-off, before and after */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the product photographs are stand-ins until the owner's own replace them */
-/* Hallmark · waive 80 · one Hairline Elevator, 224px wide, on the hotel side of the two-ranges section only, with a caption · the owner asked for the Hairline library; it draws the floor-by-floor fitting the hotel range promises */
 /* Hallmark · waive 44c · /products, /projects, /contact and /products/[slug] open on a breadcrumb and a title, then the list, the gallery, the form or the product · inner pages of a shop do their job below a short header; only the home page carries a full-screen hero */
 /* Hallmark · waive 83 · the catalogue grid and the project gallery are the photographs the visitor came to look through · on an index of ranges and of finished rooms the pictures are the content, not decoration */
 /* Hallmark · waive 77 · /products, /projects and /contact hold three or four sections; the product spec table is rows beside a care note · these are working pages a visitor arrives at with one task, not landing strips */
@@ -324,4 +323,189 @@ html { scroll-padding-top: 5.5rem; }
    name, the facts and the enquiry share the first screen with it. */
 @utility fold-photo {
   @media (min-width: 64rem) { max-height: calc(100svh - 14rem); }
+}
+
+/* ============================================================ motion kit */
+
+/* Scroll reveals: each [data-reveal] element plays as it enters the screen,
+   tied to the scroll itself (a view timeline), so nothing waits on a script
+   and nothing is ever hidden where the browser cannot scroll-animate or the
+   visitor asked for less motion. The step-N utilities stagger siblings by
+   starting each one a little further into the entry. Independent translate
+   and scale are used, so hover transforms on the same elements still work. */
+@utility step-* {
+  --reveal-step: --value(integer);
+}
+
+@keyframes reveal-up { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes reveal-line { from { scale: 0 1; } }
+/* A photograph opens like a pair of curtains: from a slit at the centre out
+   to both edges, settling from a slight zoom as it does. */
+@keyframes reveal-curtain { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes reveal-settle { from { scale: 1.18; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="up"],
+    [data-reveal="fade"],
+    [data-reveal="line"],
+    [data-reveal="curtain"] > *,
+    [data-reveal="curtain"] img {
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-step, 0) * 6%) cover calc(22% + var(--reveal-step, 0) * 6%);
+    }
+    [data-reveal="up"] { animation-name: reveal-up; }
+    [data-reveal="fade"] { animation-name: reveal-fade; }
+    [data-reveal="line"] { animation-name: reveal-line; transform-origin: left center; }
+    [data-reveal="curtain"] > * {
+      animation-name: reveal-curtain;
+      animation-timing-function: var(--ease-in-out);
+      animation-range: entry calc(var(--reveal-step, 0) * 6%) cover calc(38% + var(--reveal-step, 0) * 6%);
+    }
+    [data-reveal="curtain"] img {
+      animation-name: reveal-settle;
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+/* --------------------------------------------------- the opening curtain */
+
+/* The hero opens on drawn drapery: two pleated panels in umber that part to
+   show the room, then the head rises. Pure CSS, so it plays without script;
+   with Reduce Motion the curtains are never drawn. */
+@utility drape {
+  position: absolute;
+  inset-block: 0;
+  z-index: 3;
+  width: 50.5%;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 0%, transparent), color-mix(in oklab, var(--color-ink) 45%, transparent)),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0rem,
+      color-mix(in oklab, var(--color-ink) 82%, var(--color-paper)) 1.6rem,
+      var(--color-ink) 3.2rem
+    );
+}
+@keyframes drape-left { to { transform: translateX(-101%); } }
+@keyframes drape-right { to { transform: translateX(101%); } }
+.drape-left { left: 0; animation: drape-left 1700ms var(--ease-in-out) 250ms forwards; }
+.drape-right { right: 0; animation: drape-right 1700ms var(--ease-in-out) 250ms forwards; }
+
+@keyframes settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+.settle { animation: settle 2600ms var(--ease-out) 250ms both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.75rem); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 1100ms var(--ease-out) both; }
+.rise-1 { animation-delay: 1050ms; }
+.rise-2 { animation-delay: 1250ms; }
+.rise-3 { animation-delay: 1450ms; }
+.rise-now { animation-delay: 80ms; }
+.rise-soon { animation-delay: 220ms; }
+
+/* The hero's dusk: the foot of the photograph darkens so paper type reads. */
+@utility scrim {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-ink) 62%, transparent) 0%,
+        color-mix(in oklab, var(--color-ink) 25%, transparent) 45%,
+        transparent 70%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in oklab, var(--color-ink) 88%, transparent) 0%,
+        color-mix(in oklab, var(--color-ink) 45%, transparent) 38%,
+        transparent 70%
+      );
+  }
+}
+
+/* ------------------------------------------------------ the drifting band */
+
+/* Range names drift sideways as the band crosses the screen, tied to the
+   scroll (no loop, no timer). Browsers without scroll timelines show it still. */
+@keyframes drift-left { from { transform: translateX(0); } to { transform: translateX(-30%); } }
+@keyframes drift-right { from { transform: translateX(-30%); } to { transform: translateX(0); } }
+@utility drift-left {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: drift-left linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@utility drift-right {
+  transform: translateX(-30%);
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: drift-right linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@utility outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
+  transition: color var(--dur-short) var(--ease-out);
+  &:hover { color: var(--color-ink); }
+}
+
+/* ------------------------------------------------------------ hover life */
+
+/* A photograph in a link leans in slowly when pointed at. */
+@utility lean {
+  overflow: clip;
+  & img { transition: transform 1200ms var(--ease-out); }
+  &:hover img { transform: scale(1.06); }
+}
+
+/* A review or panel arriving after a choice. */
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+.swap-in { animation: swap-in 600ms var(--ease-out) both; }
+
+/* The page itself crossfades on navigation; a range's photograph morphs from
+   its card into its page (React ViewTransition, shared name). */
+::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drape-left, .drape-right { display: none; }
+  .settle, .rise, .swap-in { animation: none; }
+  .lean img { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+
+/* A round control: hairline ring, fills with ink when pointed at. */
+@utility round-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  &:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  &:active { transform: scale(0.94); }
+  &:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
 }

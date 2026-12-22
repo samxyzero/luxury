@@ -57,13 +57,12 @@ export default function RangeRail({ ranges, total }: RangeRailProps) {
 
   return (
     <section id="ranges" aria-labelledby="ranges-title" className="frame section-gap">
-      <header className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <header data-reveal="up" className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 id="ranges-title" className="lg:col-span-7">
           What we are known for
         </h2>
         <p className="text-ink-2 lg:col-span-4 lg:col-start-9">
-          Choose a range to see it, then add it to your quote list or open it for sizes and
-          options.
+          Choose a name to see it.
         </p>
       </header>
 

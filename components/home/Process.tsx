@@ -1,32 +1,46 @@
+import CountUp from "@/components/fx/CountUp";
 import { PROCESS_STEPS } from "@/lib/navigation";
+import type { SiteSettings } from "@/types/content";
 
 /**
- * How a room gets dressed, set as a ruled table: the step in the small serif,
- * what happens in it beside. No icons and no arrows; the order is the numbers.
+ * How a room gets dressed, as four steps across the page, each under a large
+ * numeral and a rule that draws in as it arrives; beneath them, the house's
+ * own figures counting up once.
  */
-export default function Process() {
+export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
   return (
     <section aria-labelledby="process-title" className="border-y border-rule bg-paper-2">
-      <section className="frame section-gap grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <header className="flex flex-col gap-6 lg:col-span-4">
-          <h2 id="process-title">One team, first call to final fitting</h2>
-          <p className="dropcap text-ink-2">
-            No handing off to third-party fitters, and no guessing at sizes. The people who quote the
-            job are the people who finish it.
-          </p>
-        </header>
+      <section className="frame section-gap">
+        <h2 id="process-title" data-reveal="up" className="max-w-3xl">
+          One team, first call to final fitting
+        </h2>
 
-        <ol className="ruled lg:col-span-7 lg:col-start-6">
+        <ol className="mt-12 grid gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {PROCESS_STEPS.map((step, i) => (
-            <li key={step.title} className="grid grid-cols-12 gap-4 py-8">
-              <data value={i + 1} className="num col-span-2 font-display text-3xl font-light text-muted sm:col-span-1">
-                {i + 1}
+            <li key={step.title} data-reveal="up" className={`step-${i} flex flex-col gap-4`}>
+              <data value={i + 1} className="num font-display text-7xl leading-none font-light text-accent">
+                0{i + 1}
               </data>
-              <h3 className="col-span-10 text-2xl sm:col-span-4">{step.title}</h3>
-              <p className="col-span-12 text-ink-2 sm:col-span-7">{step.body}</p>
+              <hr data-reveal="line" className={`step-${i + 2} border-ink`} />
+              <h3 className="text-2xl">{step.title}</h3>
+              <p className="text-sm text-ink-2">{step.body}</p>
             </li>
           ))}
         </ol>
+
+        {stats.length > 0 && (
+          <ul aria-label="The house in figures" className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-rule pt-12 sm:mt-24 lg:grid-cols-4">
+            {stats.map((stat, i) => (
+              <li key={stat.id} data-reveal="up" className={`step-${i} flex flex-col-reverse gap-2`}>
+                <small className="text-sm text-muted">{stat.label}</small>
+                <strong className="font-display text-5xl leading-none font-light text-ink sm:text-6xl">
+                  <CountUp value={stat.value} className="num" />
+                  {stat.suffix}
+                </strong>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </section>
   );

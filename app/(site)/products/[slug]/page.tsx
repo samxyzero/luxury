@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +27,10 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: "Product Not Found", robots: { index: false, follow: true } };
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: true },
+    };
   }
 
   return pageMetadata({
@@ -71,7 +75,7 @@ export default async function ProductDetailPage({
 
   const enquire = (context: string) =>
     `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-      `Hi ${site.businessName}, I'd like a quote for ${product.name} (${context}).`
+      `Hi ${site.businessName}, I'd like a quote for ${product.name} (${context}).`,
     )}`;
 
   const productJsonLd = {
@@ -135,19 +139,28 @@ export default async function ProductDetailPage({
     <>
       <JsonLd data={productJsonLd} />
 
-      <section aria-labelledby="product-title" className="frame grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-8">
+      <section
+        aria-labelledby="product-title"
+        className="frame grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-8"
+      >
         <figure className="mat self-start lg:sticky lg:top-28 lg:col-span-6">
-          <Image
-            src={product.image}
-            alt={product.name}
-            width={1200}
-            height={1500}
-            priority
-            fetchPriority="high"
-            sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 100vw"
-            quality={75}
-            className="photo fold-photo aspect-4/5 w-full object-cover"
-          />
+          <ViewTransition
+            name={`range-photo-${product.slug}`}
+            share="morph"
+            default="none"
+          >
+            <Image
+              src={product.image}
+              alt={product.name}
+              width={1200}
+              height={1500}
+              priority
+              fetchPriority="high"
+              sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 100vw"
+              quality={75}
+              className="photo fold-photo aspect-4/5 w-full object-cover"
+            />
+          </ViewTransition>
         </figure>
 
         <article className="flex flex-col gap-8 lg:col-span-6 lg:col-start-7">
@@ -181,16 +194,30 @@ export default async function ProductDetailPage({
 
           <section aria-label="Enquire" className="flex flex-col gap-5">
             <p className="flex flex-wrap items-center gap-4">
-              <a href={enquire("general enquiry")} target="_blank" rel="noopener noreferrer" className="btn">
-                <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+              <a
+                href={enquire("general enquiry")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                <MessageCircle
+                  aria-hidden
+                  className="size-4"
+                  strokeWidth={1.5}
+                />
                 Enquire on WhatsApp
               </a>
               <PinButton range={saved} />
             </p>
             <p className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-              <a href={`tel:${site.phone}`} className="link inline-flex items-center gap-2">
+              <a
+                href={`tel:${site.phone}`}
+                className="link inline-flex items-center gap-2"
+              >
                 <Phone aria-hidden className="size-4" strokeWidth={1.5} />
-                <data value={site.phone} className="num">{site.phoneDisplay}</data>
+                <data value={site.phone} className="num">
+                  {site.phoneDisplay}
+                </data>
               </a>
               <a
                 href={site.address.mapsUrl}
@@ -207,12 +234,20 @@ export default async function ProductDetailPage({
       </section>
 
       {hasSplit && sides.length > 0 && (
-        <section aria-labelledby="sides-title" className="border-y border-rule bg-paper-2">
+        <section
+          aria-labelledby="sides-title"
+          className="border-y border-rule bg-paper-2"
+        >
           <section className="frame section-gap-s">
-            <h2 id="sides-title">What we stock for homes, and what we stock for properties</h2>
+            <h2 id="sides-title">
+              What we stock for homes, and what we stock for properties
+            </h2>
             <ul className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-8">
               {sides.map((side) => (
-                <li key={side.key} className="flex flex-col gap-5 border-t border-ink pt-6">
+                <li
+                  key={side.key}
+                  className="flex flex-col gap-5 border-t border-ink pt-6"
+                >
                   <h3 className="text-2xl">{side.label}</h3>
                   <p className="max-w-prose text-ink-2">{side.summary}</p>
                   {side.points.length > 0 && (
@@ -225,7 +260,12 @@ export default async function ProductDetailPage({
                     </ul>
                   )}
                   <p className="mt-auto pt-2">
-                    <a href={enquire(side.context)} target="_blank" rel="noopener noreferrer" className="link">
+                    <a
+                      href={enquire(side.context)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
                       {side.cta}
                     </a>
                   </p>
@@ -237,7 +277,10 @@ export default async function ProductDetailPage({
       )}
 
       {(variants.length > 0 || product.material || product.care) && (
-        <section aria-labelledby="specs-title" className="frame section-gap-s grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <section
+          aria-labelledby="specs-title"
+          className="frame section-gap-s grid gap-12 lg:grid-cols-12 lg:gap-8"
+        >
           <h2 id="specs-title" className="visually-hidden">
             Specifications
           </h2>
@@ -250,7 +293,11 @@ export default async function ProductDetailPage({
                 <thead className="border-b border-ink text-sm text-muted">
                   <tr>
                     {["Option", "Size", "Availability"].map((head) => (
-                      <th key={head} scope="col" className="py-3 pr-4 font-normal">
+                      <th
+                        key={head}
+                        scope="col"
+                        className="py-3 pr-4 font-normal"
+                      >
                         {head}
                       </th>
                     ))}
@@ -259,11 +306,18 @@ export default async function ProductDetailPage({
                 <tbody>
                   {variants.map((variant) => (
                     <tr key={variant.id} className="border-b border-rule">
-                      <th scope="row" className="py-4 pr-4 font-display text-lg font-normal text-ink">
+                      <th
+                        scope="row"
+                        className="py-4 pr-4 font-display text-lg font-normal text-ink"
+                      >
                         {variant.name}
                       </th>
-                      <td className="num py-4 pr-4 text-ink-2">{variant.size ?? ""}</td>
-                      <td className={`py-4 ${variant.inStock ? "text-ink" : "text-muted"}`}>
+                      <td className="num py-4 pr-4 text-ink-2">
+                        {variant.size ?? ""}
+                      </td>
+                      <td
+                        className={`py-4 ${variant.inStock ? "text-ink" : "text-muted"}`}
+                      >
                         {variant.inStock ? "In stock" : "To order"}
                       </td>
                     </tr>
@@ -292,7 +346,10 @@ export default async function ProductDetailPage({
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="frame section-gap-s">
+        <section
+          aria-labelledby="related-title"
+          className="frame section-gap-s"
+        >
           <header className="flex flex-wrap items-end justify-between gap-4 border-t border-ink pt-6">
             <h2 id="related-title" className="text-3xl">
               More in {product.category}

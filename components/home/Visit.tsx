@@ -15,7 +15,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
   return (
     <section aria-labelledby="visit-title" className="frame section-gap">
       <section className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <header className="flex flex-col gap-8 lg:col-span-6">
+        <header data-reveal="up" className="flex flex-col gap-8 lg:col-span-6">
           <h2 id="visit-title">Tell us about your space</h2>
           <p className="lead max-w-xl text-ink-2">
             One room or an entire property: send a message and we&apos;ll come back with fabric options,
@@ -42,7 +42,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
           </ul>
         </header>
 
-        <article aria-labelledby="visit-showroom" className="stock flex flex-col gap-8 p-7 sm:p-12 lg:col-span-5 lg:col-start-8">
+        <article aria-labelledby="visit-showroom" data-reveal="up" className="step-2 stock flex flex-col gap-8 p-7 sm:p-12 lg:col-span-5 lg:col-start-8">
           <header className="flex flex-col gap-2">
             <h3 id="visit-showroom" className="font-body text-sm font-normal tracking-normal text-muted">
               The showroom

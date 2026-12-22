@@ -1,78 +1,78 @@
+import Image from "next/image";
 import Link from "next/link";
-import FloorFigure from "@/components/home/FloorFigure";
+import { ArrowUpRight } from "lucide-react";
+
+interface TwoRangesProps {
+  homesImage?: string;
+  hotelsImage?: string;
+}
 
 const SIDES = [
   {
     key: "homes",
     label: "For homes",
     title: "Furnishing you'll live with",
-    body: "Printed cottons, textured linens, wool underfoot and drapery cut to your windows. Colour and pattern you actually choose, not a fixed trade specification.",
-    points: ["Colourful and printed cotton", "Wool and soft-pile carpets", "Decorative poles and tie-backs"],
+    line: "Printed cotton, wool underfoot, drapery cut to your windows.",
     href: "/products?for=homes",
-    cta: "Furnish my home",
   },
   {
     key: "hotels",
-    label: "For hotels, resorts and apartments",
+    label: "For hotels and resorts",
     title: "Specified once, repeatable for years",
-    body: "Plain white cotton and linen, blackout that genuinely blacks out, commercial-rated carpet, and stock held so a replacement in year three still matches year one.",
-    points: ["Plain white, bleach-tolerant linen", "Three-pass blackout drapery", "Phased floor-by-floor fitting"],
+    line: "White linen, true blackout, fitted a floor at a time.",
     href: "/products?for=hotels",
-    cta: "Specify a property",
   },
 ] as const;
 
 /**
- * The fork in the business: the same shop, two different cloths. Set as two
- * columns of wall text on paper, with Hairline's floors drawn on the hotel
- * side, where fitting a floor at a time is the promise.
+ * The fork in the business as two doors: a furnished home and a hotel room,
+ * each a full photograph you walk through into its own catalogue. The
+ * pictures open like curtains as they arrive and lean in when pointed at.
  */
-export default function TwoRanges() {
-  return (
-    <section aria-labelledby="two-ranges-title" className="border-y border-rule bg-paper-2">
-      <section className="frame section-gap">
-        <header className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="two-ranges-title" className="lg:col-span-7">
-            Which one are you furnishing?
-          </h2>
-          <p className="text-ink-2 lg:col-span-4 lg:col-start-9">
-            We stock both, but they are not the same cloth. Pick a side and the catalogue changes
-            with you.
-          </p>
-        </header>
+export default function TwoRanges({ homesImage, hotelsImage }: TwoRangesProps) {
+  const images = { homes: homesImage, hotels: hotelsImage };
 
-        <ul className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-8">
-          {SIDES.map((side) => (
-            <li key={side.key} className="flex flex-col gap-6 border-t border-ink pt-8">
-              <p className="text-sm text-muted">{side.label}</p>
-              <h3 className="text-3xl">{side.title}</h3>
-              <p className="max-w-prose text-ink-2">{side.body}</p>
-              <section className={side.key === "hotels" ? "grid items-center gap-6 sm:grid-cols-5" : ""}>
-                <ul className={`ruled max-w-md text-ink ${side.key === "hotels" ? "sm:col-span-3" : ""}`}>
-                  {side.points.map((point) => (
-                    <li key={point} className="py-3">
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                {side.key === "hotels" && (
-                  <figure className="max-w-56 sm:col-span-2">
-                    <FloorFigure />
-                    <figcaption className="text-xs text-muted">
-                      Point at a floor: we fit one at a time while the rest of the hotel stays open.
-                    </figcaption>
-                  </figure>
+  return (
+    <section aria-labelledby="two-ranges-title" className="frame section-gap">
+      <h2 id="two-ranges-title" data-reveal="up" className="max-w-3xl">
+        Which one are you furnishing?
+      </h2>
+
+      <ul className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-2 lg:gap-6">
+        {SIDES.map((side, i) => {
+          const image = images[side.key];
+          return (
+            <li key={side.key} data-reveal="curtain" className={i === 1 ? "step-2" : undefined}>
+              <Link
+                href={side.href}
+                className="lean scrim group on-ink relative isolate flex aspect-4/5 flex-col justify-end gap-3 p-7 no-underline sm:aspect-4/3 sm:p-10 lg:aspect-square"
+              >
+                {image && (
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    quality={70}
+                    className="photo -z-10 object-cover"
+                  />
                 )}
-              </section>
-              <p className="pt-2">
-                <Link href={side.href} className="btn">
-                  {side.cta}
-                </Link>
-              </p>
+                <small className="text-sm text-on-ink-2">{side.label}</small>
+                <strong className="max-w-md font-display text-3xl leading-tight font-light text-paper sm:text-4xl">
+                  {side.title}
+                </strong>
+                <p className="flex items-end justify-between gap-6 pt-2">
+                  <small className="max-w-xs text-sm text-on-ink-2">{side.line}</small>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-11 shrink-0 rounded-full border border-on-ink-rule p-3 text-paper transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none"
+                  />
+                </p>
+              </Link>
             </li>
-          ))}
-        </ul>
-      </section>
+          );
+        })}
+      </ul>
     </section>
   );
 }

@@ -13,7 +13,7 @@ export default function RecentWork({ items }: { items: GalleryItem[] }) {
 
   return (
     <section aria-labelledby="recent-work-title" className="frame section-gap">
-      <header className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <header data-reveal="up" className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 id="recent-work-title" className="lg:col-span-7">
           Rooms we have finished
         </h2>
@@ -25,8 +25,8 @@ export default function RecentWork({ items }: { items: GalleryItem[] }) {
       </header>
 
       <section className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <figure className="lg:col-span-8">
-          <Link href="/projects" className="mat block" aria-label={`${lead.caption}, see all projects`}>
+        <figure data-reveal="curtain" className="lg:col-span-8">
+          <Link href="/projects" className="mat lean block" aria-label={`${lead.caption}, see all projects`}>
             <Image
               src={lead.image}
               alt={lead.caption}
@@ -47,8 +47,8 @@ export default function RecentWork({ items }: { items: GalleryItem[] }) {
           <ul className="grid grid-cols-2 gap-8 lg:col-span-4 lg:grid-cols-1">
             {rest.slice(0, 2).map((item) => (
               <li key={item.id}>
-                <figure>
-                  <Link href="/projects" className="mat block" aria-label={`${item.caption}, see all projects`}>
+                <figure data-reveal="curtain" className="step-2">
+                  <Link href="/projects" className="mat lean block" aria-label={`${item.caption}, see all projects`}>
                     <Image
                       src={item.image}
                       alt={item.caption}
