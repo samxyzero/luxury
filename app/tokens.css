@@ -51,6 +51,10 @@
   --color-gold-dim: var(--color-accent);
   --color-stone: var(--color-rule);
   --color-stone-on-navy: oklch(94.5% 0.010 76 / 0.16);
+
+  /* Paper read on the umber ground of the footer. */
+  --color-on-ink-2: oklch(94.5% 0.010 76 / 0.72);
+  --color-on-ink-rule: oklch(94.5% 0.010 76 / 0.18);
 }
 
 :root {

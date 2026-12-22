@@ -1,6 +1,6 @@
 /* Hallmark · shape: Photographic (draw 8a37c1) · genre: editorial · theme: Atelier (deal 1/3, seed luxury-furnishing-house-pokhara-e670·3b4088f1·2026-12-22·r0) · redesign: full
  * hero: Poster, the showroom photograph full bleed, head and hours on a paper plate at its base · nav: masthead, the wordmark centred over a rule · footer: letter close, a sign-off and a date
- * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: the ranges as fabric sample strips hung on a curtain rail, the chosen one let down
+ * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: the ranges as a showroom index, the names set large in the serif and numbered, the chosen one's photograph beside them
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0
  * substitutions: Newsreader for Sentient (self-hosted by next/font, no Fontshare request); the air is still paper with grain (no WebGL field, for speed)
  * dropped: home Ribbon marquee (motion that loops); home Ledger figures and the CtaBand band (draw leaves out Figures and Band; the figures stay on /about); Cursor, Grain overlay, Magnetic, Parallax, ScrollProgress (decoration)
@@ -44,8 +44,12 @@ body {
   flex-direction: column;
 }
 
-h1, h2 { color: var(--color-ink); }
-h3 { font-weight: var(--serif-small); color: var(--color-ink); }
+/* Heads in full ink, in the base layer so a colour utility (the paper heads
+   of the footer) can still set its own. */
+@layer base {
+  h1, h2 { color: var(--color-ink); }
+  h3 { font-weight: var(--serif-small); color: var(--color-ink); }
+}
 
 /* The paper's own tooth: painted once as the page background, not as a fixed
    overlay, so scrolling never repaints a blended layer. */
@@ -165,57 +169,93 @@ body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
   box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-card-edge);
 }
 
-/* ---------------------------------------------------------- sample strips */
+/* ------------------------------------------------------ the ranges index */
 
-/* A slim cotton blotter with a pointed tip; its stain wicks up from the tip. */
-@utility strip {
-  --stain: var(--stain-1);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  width: 3.25rem;
-  height: 15rem;
-  padding-top: 1.5rem;
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
-  background:
-    var(--fibre) 0 0 / 220px,
-    linear-gradient(to top, color-mix(in oklab, var(--stain) 78%, var(--color-card)) 0%, color-mix(in oklab, var(--stain) 30%, var(--color-card)) 34%, var(--color-card) 62%);
-  box-shadow: inset 1px 1px 0 var(--lit), inset -1px 0 0 var(--color-card-edge);
-  color: var(--color-ink);
+/* One range in the showroom index: its number, its name in the serif and its
+   family. Unchosen names sit back in the muted ink; the chosen one comes
+   forward in full ink, steps in from the rule and takes the slate numeral. */
+@utility index-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-md);
+  width: 100%;
+  padding-block: var(--space-lg);
+  text-align: left;
+  color: var(--color-muted);
   cursor: pointer;
-  transform-origin: top center;
-  transition: transform var(--dur-long) var(--ease-out);
-  &[aria-selected="true"] { transform: translateY(2.75rem); }
-  &:hover:not([aria-selected="true"]) { transform: translateY(0.5rem); }
-  &:focus-visible { outline-offset: -4px; }
+  transition: color var(--dur-short) var(--ease-out);
+  & .index-name { transition: transform var(--dur-long) var(--ease-out); }
+  &:hover { color: var(--color-ink-2); }
+  &:active { color: var(--color-ink); }
+  &[aria-selected="true"] { color: var(--color-ink); }
+  &[aria-selected="true"] .index-name { transform: translateX(var(--space-sm)); }
+  &[aria-selected="true"] .index-number { color: var(--color-accent); }
+  &:focus-visible { outline-offset: -2px; }
 }
-@utility stain-1 { --stain: var(--stain-1); }
-@utility stain-2 { --stain: var(--stain-2); }
-@utility stain-3 { --stain: var(--stain-3); }
-@utility stain-4 { --stain: var(--stain-4); }
 
-@utility vertical-label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+/* ------------------------------------------------------------ the footer */
+
+/* The umber ground the page signs off on: paper ink, a paper focus ring. */
+@utility on-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  --color-focus: var(--color-paper);
+}
+
+/* The hairline button, drawn in paper for the umber ground. */
+@utility btn-on-ink {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+  &:hover { background: var(--color-paper); color: var(--color-ink); }
+  &:active { background: var(--color-paper-2); color: var(--color-ink); }
+}
+
+/* A link on the umber ground: paper, underlined in a faint paper rule that
+   firms up when pointed at. */
+@utility link-on-ink {
+  color: var(--color-paper);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-on-ink-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+  &:hover { text-decoration-color: var(--color-paper); }
+  &:active { color: var(--color-on-ink-2); }
+}
+
+/* A footer link that shows its underline only when pointed at. */
+@utility quiet-link-on-ink {
+  color: var(--color-paper);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+  &:hover { text-decoration-color: var(--color-on-ink-2); }
+  &:active { color: var(--color-on-ink-2); }
+}
+
+/* Rows ruled in faint paper, for a table on the umber ground. */
+@utility ruled-on-ink {
+  border-top: var(--rule-head) solid var(--color-on-ink-2);
+  & > * + * { border-top: var(--rule-hair) solid var(--color-on-ink-rule); }
+}
+
+/* The name signed across the page: the box is a size container so the
+   wordmark spans its width exactly at every screen, on one line. */
+@utility wordmark-frame {
+  container-type: inline-size;
+  overflow: clip;
+}
+@utility wordmark-giant {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 12.9cqi;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-}
-
-/* The thread a chosen strip is let down on. */
-@utility thread {
-  &::before {
-    content: "";
-    position: absolute;
-    top: -2.75rem;
-    left: 50%;
-    width: 1px;
-    height: 2.75rem;
-    background: var(--color-ink-2);
-    opacity: 0;
-    transition: opacity var(--dur-short) var(--ease-out);
-  }
-  &[aria-selected="true"]::before { opacity: 0.6; }
 }
 
 /* --------------------------------------------------------------- motion */
@@ -228,23 +268,9 @@ body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
 }
 .plate-in { animation: plate-in var(--dur-long) var(--ease-out) 80ms both; }
 
-/* The strips unfurl once, when the rail first comes into view. The rail arms
-   itself from script (data-armed), so without it the strips simply hang. */
-@keyframes unfurl {
-  from { clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); }
-}
-[data-rail][data-armed]:not([data-seen]) .strip { clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); }
-[data-rail][data-seen] .strip { animation: unfurl var(--dur-long) var(--ease-out) both; }
-[data-rail][data-seen] li:nth-child(2) .strip { animation-delay: 60ms; }
-[data-rail][data-seen] li:nth-child(3) .strip { animation-delay: 120ms; }
-[data-rail][data-seen] li:nth-child(4) .strip { animation-delay: 180ms; }
-[data-rail][data-seen] li:nth-child(5) .strip { animation-delay: 240ms; }
-[data-rail][data-seen] li:nth-child(n + 6) .strip { animation-delay: 300ms; }
-
 @media (prefers-reduced-motion: reduce) {
   .plate-in { animation: none; }
-  [data-rail] .strip { animation: none; clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); }
+  .index-row .index-name { transition: none; }
 }
 
 /* --------------------------------------------------------------- the admin */

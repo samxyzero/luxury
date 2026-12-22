@@ -8,6 +8,8 @@ interface TimetableProps {
   isCaptionHidden?: boolean;
   /** Smaller type for a narrow column (the footer, the menu drawer). */
   isCompact?: boolean;
+  /** Paper ink, for the umber ground of the footer. */
+  isOnInk?: boolean;
 }
 
 /**
@@ -15,17 +17,17 @@ interface TimetableProps {
  * the small serif, the hours in the body face, a closed day muted rather than
  * struck through.
  */
-export default function Timetable({ hours, caption = "Opening hours", isCaptionHidden, isCompact }: TimetableProps) {
+export default function Timetable({ hours, caption = "Opening hours", isCaptionHidden, isCompact, isOnInk }: TimetableProps) {
   return (
     <table className="w-full border-collapse text-left">
-      <caption className={isCaptionHidden ? "visually-hidden" : "pb-3 text-left text-sm text-muted"}>
+      <caption className={isCaptionHidden ? "visually-hidden" : `pb-3 text-left text-sm ${isOnInk ? "text-on-ink-2" : "text-muted"}`}>
         {caption}
       </caption>
-      <tbody className="ruled">
+      <tbody className={isOnInk ? "ruled-on-ink" : "ruled"}>
         {hours.map((row) => {
           const closed = isClosed(row.time);
           return (
-            <tr key={row.day} className={closed ? "text-muted" : "text-ink"}>
+            <tr key={row.day} className={isOnInk ? (closed ? "text-on-ink-2" : "text-paper") : closed ? "text-muted" : "text-ink"}>
               <th scope="row" className={`pr-6 align-baseline font-display font-normal ${isCompact ? "py-3 text-base" : "py-4 text-lg"}`}>
                 {spokenRange(row.day)}
               </th>
