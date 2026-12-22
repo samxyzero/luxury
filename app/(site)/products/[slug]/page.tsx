@@ -287,7 +287,7 @@ export default async function ProductDetailPage({
           {variants.length > 0 && (
             <section className="lg:col-span-7">
               <table className="w-full border-collapse text-left">
-                <caption className="pb-4 text-left font-display text-3xl font-light text-ink">
+                <caption className="pb-4 text-left font-display text-3xl font-normal text-ink">
                   Sizes and options
                 </caption>
                 <thead className="border-b border-ink text-sm text-muted">

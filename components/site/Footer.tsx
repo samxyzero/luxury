@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 const SOCIAL_LINK =
-  "inline-flex size-11 items-center justify-center rounded-pill border border-on-ink-rule text-on-ink-2 transition-colors duration-200 hover:bg-paper hover:text-ink";
+  "inline-flex size-11 items-center justify-center rounded-pill border border-brass/30 text-on-ink-2 transition-colors duration-200 hover:bg-paper hover:text-ink";
 
 const COLUMN_HEAD =
   "font-body text-sm font-normal tracking-normal text-on-ink-2";
@@ -30,7 +30,7 @@ export default function Footer({ site, categories }: FooterProps) {
     <footer className="on-footer mt-auto">
       <section className="frame flex flex-col gap-10 pt-20 pb-16 lg:flex-row lg:items-end lg:justify-between lg:pt-24">
         <hgroup className="flex max-w-2xl flex-col gap-4">
-          <h2 className="font-display text-4xl leading-tight font-light text-paper sm:text-5xl">
+          <h2 className="font-display text-4xl leading-tight font-normal text-paper sm:text-5xl">
             Furnishing a home or a hotel?
           </h2>
           <p className="text-on-ink-2">
@@ -42,7 +42,7 @@ export default function Footer({ site, categories }: FooterProps) {
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-solid"
+            className="btn btn-brass"
           >
             <MessageCircle aria-hidden className="size-4" />
             Message on WhatsApp
@@ -54,7 +54,7 @@ export default function Footer({ site, categories }: FooterProps) {
         </p>
       </section>
 
-      <section className="frame grid grid-cols-2 gap-x-6 gap-y-12 border-t border-on-ink-rule pt-14 pb-16 lg:grid-cols-12 lg:gap-8">
+      <section className="frame grid grid-cols-2 gap-x-6 gap-y-12 border-t border-brass/30 pt-14 pb-16 lg:grid-cols-12 lg:gap-8">
         <nav aria-labelledby="footer-explore" className="lg:col-span-2">
           <h2 id="footer-explore" className={COLUMN_HEAD}>
             Explore
@@ -170,7 +170,7 @@ export default function Footer({ site, categories }: FooterProps) {
 
       <section
         aria-label="Signed"
-        className="frame wordmark-frame border-t border-on-ink-rule pt-12"
+        className="frame wordmark-frame border-t border-brass/30 pt-12"
       >
         <strong className="wordmark-giant text-paper">
           {site.businessName}

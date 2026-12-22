@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, Phone } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import { HStack, Stack } from "@astryxdesign/core/Stack";
 import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
@@ -22,11 +22,12 @@ function isCurrent(pathname: string, href: string) {
 }
 
 /**
- * One slim bar, held at the top of the screen: the house name on the left,
- * the rooms of the site in the middle, and the phone and the quote list on
- * the right. A hairline under it, nothing more.
+ * One slim frosted bar, held at the top of the screen: the house name on the
+ * left, the rooms of the site in the middle, the quote list and one quote
+ * button on the right. The phone lives in the menu, the footer and /contact.
  *
- * Below 64rem the links fold into a drawer from the left.
+ * Below 64rem the links fold into a drawer from the left, with the quote
+ * button, the phone and the hours.
  */
 export default function Masthead({ site }: { site: SiteChrome }) {
   const pathname = usePathname();
@@ -40,7 +41,7 @@ export default function Masthead({ site }: { site: SiteChrome }) {
   }
 
   return (
-    <header className="paper-ground sticky top-0 z-30 border-b border-rule">
+    <header className="masthead-glass sticky top-0 z-30">
       <a
         href="#main"
         className="visually-hidden focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
@@ -61,7 +62,7 @@ export default function Masthead({ site }: { site: SiteChrome }) {
 
         <Link
           href="/"
-          className="font-display text-xl font-light tracking-display whitespace-nowrap text-ink no-underline sm:text-2xl"
+          className="font-display text-xl font-normal tracking-display whitespace-nowrap text-ink no-underline sm:text-2xl"
           aria-label={`${site.businessName}, home`}
         >
           {site.businessName}
@@ -84,19 +85,21 @@ export default function Masthead({ site }: { site: SiteChrome }) {
         </nav>
 
         <HStack align="center" gap={6} className="-mr-3 text-sm lg:mr-0">
-          <a
-            href={`tel:${site.phone}`}
-            className="quiet-link hidden min-h-11 items-center gap-2 text-ink-2 xl:inline-flex"
-          >
-            <Phone aria-hidden className="size-4" strokeWidth={1.5} />
-            <data value={site.phone} className="num">{site.phoneDisplay}</data>
-          </a>
           <Stack className="hidden lg:flex">
             <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} />
           </Stack>
           <Stack className="lg:hidden">
             <QuoteList businessName={site.businessName} whatsapp={site.whatsapp} email={site.email} isCompact />
           </Stack>
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi ${site.businessName}, I'd like to get a quote.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-solid hidden min-h-11 sm:inline-flex"
+          >
+            <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+            Get a quote
+          </a>
         </HStack>
       </HStack>
 
@@ -112,7 +115,7 @@ export default function Masthead({ site }: { site: SiteChrome }) {
                     <Link
                       href="/"
                       aria-current={pathname === "/" ? "page" : undefined}
-                      className="quiet-link block py-3 font-display text-2xl font-light text-ink"
+                      className="quiet-link block py-3 font-display text-2xl font-normal text-ink"
                     >
                       Home
                     </Link>
@@ -122,7 +125,7 @@ export default function Masthead({ site }: { site: SiteChrome }) {
                       <Link
                         href={item.href}
                         aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                        className="quiet-link block py-3 font-display text-2xl font-light text-ink"
+                        className="quiet-link block py-3 font-display text-2xl font-normal text-ink"
                       >
                         {item.label}
                       </Link>
@@ -130,6 +133,15 @@ export default function Masthead({ site }: { site: SiteChrome }) {
                   ))}
                 </ul>
                 </nav>
+                <a
+                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi ${site.businessName}, I'd like to get a quote.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-solid w-full"
+                >
+                  <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+                  Get a quote on WhatsApp
+                </a>
                 <address className="flex flex-col gap-3 text-sm not-italic text-ink-2">
                   <a href={`tel:${site.phone}`} className="link num">
                     {site.phoneDisplay}

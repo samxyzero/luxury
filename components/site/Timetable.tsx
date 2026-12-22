@@ -8,7 +8,7 @@ interface TimetableProps {
   isCaptionHidden?: boolean;
   /** Smaller type for a narrow column (the footer, the menu drawer). */
   isCompact?: boolean;
-  /** Paper ink, for the umber ground of the footer. */
+  /** Paper ink, for the navy ground of the footer and the menu. */
   isOnInk?: boolean;
 }
 

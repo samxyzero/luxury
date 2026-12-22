@@ -85,7 +85,7 @@ export default function About({ about, stats, businessName }: AboutProps) {
               {stats.map((stat) => (
                 <section key={stat.id} className="flex items-baseline justify-between gap-6 py-5">
                   <dt className="text-ink-2">{stat.label}</dt>
-                  <dd className="num font-display text-4xl font-light text-ink">
+                  <dd className="num font-display text-4xl font-normal text-ink">
                     {stat.value}
                     {stat.suffix}
                   </dd>

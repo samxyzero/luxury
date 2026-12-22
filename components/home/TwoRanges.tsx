@@ -58,7 +58,7 @@ export default function TwoRanges({ homesImage, hotelsImage }: TwoRangesProps) {
                   />
                 )}
                 <small className="text-sm text-on-ink-2">{side.label}</small>
-                <strong className="max-w-md font-display text-3xl leading-tight font-light text-paper sm:text-4xl">
+                <strong className="max-w-md font-display text-3xl leading-tight font-normal text-paper sm:text-4xl">
                   {side.title}
                 </strong>
                 <p className="flex items-end justify-between gap-6 pt-2">

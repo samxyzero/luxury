@@ -18,7 +18,7 @@ export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
         <ol className="mt-12 grid gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {PROCESS_STEPS.map((step, i) => (
             <li key={step.title} data-reveal="up" className={`step-${i} flex flex-col gap-4`}>
-              <data value={i + 1} className="num font-display text-7xl leading-none font-light text-accent">
+              <data value={i + 1} className="num font-display text-7xl leading-none font-normal text-accent">
                 0{i + 1}
               </data>
               <hr data-reveal="line" className={`step-${i + 2} border-ink`} />
@@ -33,7 +33,7 @@ export default function Process({ stats }: { stats: SiteSettings["stats"] }) {
             {stats.map((stat, i) => (
               <li key={stat.id} data-reveal="up" className={`step-${i} flex flex-col-reverse gap-2`}>
                 <small className="text-sm text-muted">{stat.label}</small>
-                <strong className="font-display text-5xl leading-none font-light text-ink sm:text-6xl">
+                <strong className="font-display text-5xl leading-none font-normal text-ink sm:text-6xl">
                   <CountUp value={stat.value} className="num" />
                   {stat.suffix}
                 </strong>

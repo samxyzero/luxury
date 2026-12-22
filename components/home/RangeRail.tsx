@@ -89,7 +89,7 @@ export default function RangeRail({ ranges, total }: RangeRailProps) {
                   <data value={i + 1} className="index-number num text-sm">
                     {String(i + 1).padStart(2, "0")}
                   </data>
-                  <strong className="index-name font-display text-3xl font-light sm:text-4xl">
+                  <strong className="index-name font-display text-3xl font-normal sm:text-4xl">
                     {item.name}
                   </strong>
                   <small className="hidden text-sm sm:block">{item.category}</small>

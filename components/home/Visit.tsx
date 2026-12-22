@@ -48,7 +48,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
               The showroom
             </h3>
             <address className="flex flex-col gap-1 not-italic">
-              <strong className="font-display text-2xl font-light text-ink sm:text-3xl">
+              <strong className="font-display text-2xl font-normal text-ink sm:text-3xl">
                 {site.address.line1}, {site.address.city}
               </strong>
               <small className="text-sm text-muted">

@@ -4,26 +4,24 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Karla, Playfair_Display } from "next/font/google";
 import { Theme } from "@astryxdesign/core/theme";
 import { atelierTheme } from "@/themes/atelier/atelier";
 import { getSiteSettings } from "@/lib/content";
 
 /**
- * Two faces. Newsreader, light, for every head and statement: it stands in for
- * the Atelier theme's Sentient, which only ships from Fontshare's CDN, while
- * next/font self-hosts this one at build time so the first paint makes no
- * third-party request. Hanken Grotesk for everything a visitor reads.
+ * Two faces, both self-hosted by next/font at build time so the first paint
+ * makes no third-party request. Playfair Display for every head and
+ * statement, Karla for everything a visitor reads.
  */
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+const karla = Karla({
+  variable: "--font-karla",
   subsets: ["latin"],
   display: "swap",
 });
@@ -31,7 +29,7 @@ const hanken = Hanken_Grotesk({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxuryenterprises.com.np";
 
 export const viewport: Viewport = {
-  themeColor: "#f0ebe2",
+  themeColor: "#fbfcfe",
   colorScheme: "light",
 };
 
@@ -88,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // otherwise seed its own blue (see themes/atelier/atelierTheme.ts).
       data-astryx-theme="atelier"
       data-theme="light"
-      className={`${newsreader.variable} ${hanken.variable}`}
+      className={`${playfair.variable} ${karla.variable}`}
     >
       <body>
         <Theme theme={atelierTheme} mode="light">

@@ -1,11 +1,12 @@
-/* Hallmark · shape: Photographic (draw 8a37c1) · genre: editorial · theme: Atelier (deal 1/3, seed luxury-furnishing-house-pokhara-e670·3b4088f1·2026-12-22·r0) · redesign: full
- * hero: Ledge, the showroom photograph full bleed, settling in; the head and actions sit low on its left over a dusk, the hours on the right · nav: one slim bar held at the top, the name left, the rooms centred, phone and quote list right · footer: letter close, a sign-off and a date
- * imagery: the owner's photographs (admin uploads, Unsplash fallbacks) in the warm treatment · signature: every range drifting past at poster scale as you scroll
- * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0
- * substitutions: Newsreader for Sentient (self-hosted by next/font, no Fontshare request); the air is still paper with grain (no WebGL field, for speed)
- * dropped: the looping Ribbon marquee (the names now drift only with the scroll); the CtaBand band; the house figures moved under the process, counting up once; Cursor, Grain overlay, Magnetic, Parallax, ScrollProgress (decoration)
+/* Hallmark · shape: Photographic · genre: editorial · theme: custom (by request), navy and gold from the owner-approved design search · redesign: full
+ * hero: Ledge, the showroom photograph full bleed under a navy dusk; the head and actions sit low on its left · nav: one slim frosted bar held at the top, the name left, the rooms centred, the quote list and one quote button right · footer: a navy ground with brass hairlines, a get-in-touch band, the links, the giant name
+ * imagery: the owner's photographs (admin uploads, Unsplash fallbacks), cool and clean · signature: every range drifting past at poster scale as you scroll
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass (tests/contrast.test.mjs) · fold: pass · v2.0.0
+ * substitutions: none; Playfair Display and Karla self-hosted by next/font
+ * dropped: the paper grain and fibre textures; the warm umber ink; the graphite footer
  * reworded: listed in the hand-off, before and after */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the product photographs are stand-ins until the owner's own replace them */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the product photographs are stand-ins until the owner's own replace them */
+/* Hallmark · waive fonts · Playfair Display with Karla · the owner accepted this pairing from the design search for a hotel and home furnishing house; the spec wins over the list of overused first choices */
 /* Hallmark · waive 44c · /products, /projects, /contact and /products/[slug] open on a breadcrumb and a title, then the list, the gallery, the form or the product · inner pages of a shop do their job below a short header; only the home page carries a full-screen hero */
 /* Hallmark · waive 83 · the catalogue grid and the project gallery are the photographs the visitor came to look through · on an index of ranges and of finished rooms the pictures are the content, not decoration */
 /* Hallmark · waive 77 · /products, /projects and /contact hold three or four sections; the product spec table is rows beside a care note · these are working pages a visitor arrives at with one task, not landing strips */
@@ -29,7 +30,6 @@
 
 :root {
   /* Generated paper textures (feTurbulence), never a photograph. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.14 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --hairline-plate: var(--color-paper);
   --hairline-stroke: var(--color-ink-2);
@@ -50,9 +50,8 @@ body {
   h3 { font-weight: var(--serif-small); color: var(--color-ink); }
 }
 
-/* The paper's own tooth: painted once as the page background, not as a fixed
-   overlay, so scrolling never repaints a blended layer. */
-body { background: var(--grain) 0 0 / 180px, var(--color-paper); }
+/* A clean, cool ground: no texture, so the photographs carry the page. */
+body { background: var(--color-paper); }
 
 /* Anchored sections land below the bar that stays at the top. */
 html { scroll-padding-top: 5.5rem; }
@@ -198,15 +197,29 @@ html { scroll-padding-top: 5.5rem; }
 
 /* ------------------------------------------------------------ the footer */
 
-/* The umber ground the page signs off on: paper ink, a paper focus ring. */
-@utility on-ink {
-  background: var(--color-ink);
+/* The navy band: paper type, a brass focus ring. on-ink is the older name the
+   photo panels use; both paint the same ground. */
+@utility on-band {
+  background: var(--color-band);
   color: var(--color-paper);
-  --color-focus: var(--color-paper);
+  --color-focus: var(--color-brass);
+}
+@utility on-ink {
+  background: var(--color-band);
+  color: var(--color-paper);
+  --color-focus: var(--color-brass);
 }
 
-/* The hairline button, drawn in paper for the umber ground. */
-/* The solid button: deep blue with paper type, for the one action that matters. */
+/* The brass button, only ever on a navy ground: navy type on brass. */
+@utility btn-brass {
+  background: var(--color-brass);
+  border-color: var(--color-brass);
+  color: var(--color-band);
+  &:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-band); }
+  &:active { background: var(--color-paper-2); border-color: var(--color-paper-2); color: var(--color-band); }
+}
+
+/* The solid button on light grounds: bronze with paper type, ink on hover. */
 @utility btn-solid {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -214,21 +227,23 @@ html { scroll-padding-top: 5.5rem; }
   &:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 }
 
-/* The footer ground: deep graphite, paper type. */
+/* The footer ground: the navy band, paper type, a brass focus ring. */
 @utility on-footer {
   background: var(--color-footer);
   color: var(--color-paper);
-  --color-focus: var(--color-paper);
+  --color-focus: var(--color-brass);
 }
+
+/* The hairline button, drawn in paper for a navy ground. */
 
 @utility btn-on-ink {
   border-color: var(--color-paper);
   color: var(--color-paper);
-  &:hover { background: var(--color-paper); color: var(--color-accent); }
+  &:hover { background: var(--color-paper); color: var(--color-band); }
   &:active { background: var(--color-paper-2); color: var(--color-ink); }
 }
 
-/* A link on the umber ground: paper, underlined in a faint paper rule that
+/* A link on the navy ground: paper, underlined in a faint paper rule that
    firms up when pointed at. */
 @utility link-on-ink {
   color: var(--color-paper);
@@ -253,7 +268,7 @@ html { scroll-padding-top: 5.5rem; }
   &:active { color: var(--color-on-ink-2); }
 }
 
-/* Rows ruled in faint paper, for a table on the umber ground. */
+/* Rows ruled in faint paper, for a table on the navy ground. */
 @utility ruled-on-ink {
   border-top: var(--rule-head) solid var(--color-on-ink-2);
   & > * + * { border-top: var(--rule-hair) solid var(--color-on-ink-rule); }
@@ -269,8 +284,8 @@ html { scroll-padding-top: 5.5rem; }
   display: block;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: 12.9cqi;
-  line-height: 0.9;
+  font-size: 12.4cqi;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -316,9 +331,15 @@ html { scroll-padding-top: 5.5rem; }
   @media (min-width: 64rem) { min-height: 4.5rem; }
 }
 
-/* The paper with its tooth, for the bar that stays over the page. */
-@utility paper-ground {
-  background: var(--grain) 0 0 / 180px, var(--color-paper);
+/* The bar that stays over the page: frosted paper with a hairline under it.
+   The only translucent surface on the site. Solid paper where blur is missing. */
+@utility masthead-glass {
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  @supports (backdrop-filter: blur(1px)) {
+    background: color-mix(in oklch, var(--color-paper) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+  }
 }
 
 /* The project viewer's photograph leaves room for its caption and controls. */
@@ -352,13 +373,13 @@ html { scroll-padding-top: 5.5rem; }
   --reveal-step: --value(integer);
 }
 
-@keyframes reveal-up { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes reveal-up { from { opacity: 0; translate: 0 1.25rem; } }
 @keyframes reveal-fade { from { opacity: 0; } }
 @keyframes reveal-line { from { scale: 0 1; } }
 /* A photograph opens like a pair of curtains: from a slit at the centre out
    to both edges, settling from a slight zoom as it does. */
-@keyframes reveal-curtain { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes reveal-settle { from { scale: 1.18; } }
+@keyframes reveal-curtain { from { clip-path: inset(0 18% 0 18%); opacity: 0.4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes reveal-settle { from { scale: 1.08; } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -370,7 +391,7 @@ html { scroll-padding-top: 5.5rem; }
       animation-timing-function: var(--ease-out);
       animation-fill-mode: both;
       animation-timeline: view();
-      animation-range: entry calc(var(--reveal-step, 0) * 6%) cover calc(22% + var(--reveal-step, 0) * 6%);
+      animation-range: entry calc(var(--reveal-step, 0) * 6%) cover calc(30% + var(--reveal-step, 0) * 6%);
     }
     [data-reveal="up"] { animation-name: reveal-up; }
     [data-reveal="fade"] { animation-name: reveal-fade; }
@@ -390,13 +411,13 @@ html { scroll-padding-top: 5.5rem; }
 /* --------------------------------------------------- the opening curtain */
 
 @keyframes settle { from { transform: scale(1.14); } to { transform: scale(1); } }
-.settle { animation: settle 2400ms var(--ease-out) both; }
+.settle { animation: settle 1600ms var(--ease-out) both; }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(1.75rem); }
+  from { opacity: 0; transform: translateY(1rem); }
   to { opacity: 1; transform: none; }
 }
-.rise { animation: rise 1100ms var(--ease-out) both; }
+.rise { animation: rise 600ms var(--ease-out) both; }
 .rise-1 { animation-delay: 150ms; }
 .rise-2 { animation-delay: 300ms; }
 .rise-3 { animation-delay: 450ms; }

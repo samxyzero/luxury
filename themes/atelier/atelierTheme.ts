@@ -19,20 +19,21 @@ import { neutralTheme } from "@astryxdesign/theme-neutral";
  *   npx astryx theme build themes/atelier/atelierTheme.ts
  */
 
-const paper = "oklch(94.5% 0.010 76)";
-const paper2 = "oklch(91.8% 0.013 74)";
-const paper3 = "oklch(88% 0.015 72)";
-const card = "oklch(97.6% 0.007 82)";
-const ink = "oklch(19% 0.024 52)";
-const ink2 = "oklch(31% 0.018 54)";
-const muted = "oklch(47% 0.014 60)";
-const rule = "oklch(81% 0.011 70)";
-const accent = "oklch(36% 0.15 264)";
-const accentInk = "oklch(96% 0.008 76)";
-const focus = "oklch(50% 0.095 248)";
+const paper = "oklch(98.5% 0.004 250)";
+const paper2 = "oklch(96% 0.007 250)";
+const paper3 = "oklch(92.5% 0.010 250)";
+const card = "oklch(100% 0 0)";
+const ink = "oklch(22% 0.05 262)";
+const ink2 = "oklch(34% 0.04 262)";
+const muted = "oklch(48% 0.03 258)";
+const rule = "oklch(88% 0.012 255)";
+const accent = "oklch(48% 0.10 75)";
+const accentInk = "oklch(98.5% 0.004 250)";
+const focus = "oklch(48% 0.14 262)";
 const error = "oklch(52% 0.19 27)";
 const success = "oklch(50% 0.12 150)";
-const shade = "oklch(30% 0.03 55";
+const shade = "oklch(25% 0.05 262";
+const band = "oklch(27% 0.09 262)";
 
 export const colorModes = ["light"];
 
@@ -42,13 +43,13 @@ export const atelierTheme = defineTheme({
   typography: {
     // 16px body so every field meets the phone minimum without zooming.
     scale: { base: 16, ratio: 1.2 },
-    body: { family: "var(--font-hanken)", fallbacks: "system-ui, sans-serif" },
-    // Light serif heads, as on the page: never a bold head in this house.
+    body: { family: "var(--font-karla)", fallbacks: "system-ui, sans-serif" },
+    // Regular serif heads, as on the page: never a bold head in this house.
     heading: {
-      family: "var(--font-newsreader)",
+      family: "var(--font-playfair)",
       fallbacks: "Georgia, serif",
-      weight: "300",
-      weights: { 1: "300", 2: "400", 3: "400", 4: "400", 5: "400", 6: "400" },
+      weight: "400",
+      weights: { 1: "400", 2: "400", 3: "400", 4: "400", 5: "400", 6: "400" },
     },
   },
   motion: { fast: 220, medium: 420, ratio: 0.7 },
@@ -59,7 +60,7 @@ export const atelierTheme = defineTheme({
     "--color-background-card": card,
     "--color-background-popover": card,
     "--color-background-muted": paper2,
-    "--color-background-inverted": ink,
+    "--color-background-inverted": band,
     "--color-skeleton": paper3,
     "--color-track": paper3,
     "--color-neutral": `${shade} / 0.06)`,
@@ -72,7 +73,7 @@ export const atelierTheme = defineTheme({
     // Ink: three text roles, no more.
     "--color-text-primary": ink,
     "--color-text-secondary": muted,
-    "--color-text-disabled": "oklch(64% 0.010 62)",
+    "--color-text-disabled": "oklch(66% 0.02 258)",
     "--color-text-accent": accent,
     "--color-on-light": ink,
     "--color-on-dark": accentInk,
@@ -84,12 +85,12 @@ export const atelierTheme = defineTheme({
 
     // The one slate signal, kept under 4% of a screen by the page itself.
     "--color-accent": accent,
-    "--color-accent-muted": "oklch(36% 0.15 264 / 0.12)",
+    "--color-accent-muted": "oklch(48% 0.10 75 / 0.12)",
     "--color-on-accent": accentInk,
     "--color-icon-primary": ink2,
     "--color-icon-secondary": muted,
     "--color-icon-accent": accent,
-    "--color-icon-disabled": "oklch(64% 0.010 62)",
+    "--color-icon-disabled": "oklch(66% 0.02 258)",
 
     // Status, toned into the palette.
     "--color-error": error,
@@ -119,7 +120,7 @@ export const atelierTheme = defineTheme({
     "--radius-container": "2px",
     "--radius-page": "2px",
 
-    // One light from the top left, in umber, never black.
+    // One light from the top left, in navy, never black.
     "--shadow-low": `0 0 0 1px ${shade} / 0.05), 0.5px 1px 1px ${shade} / 0.08)`,
     "--shadow-med": `0 0 0 1px ${shade} / 0.05), 0.5px 1px 1px ${shade} / 0.08), 3px 8px 14px -6px ${shade} / 0.14)`,
     "--shadow-high": `0 0 0 1px ${shade} / 0.05), 0.5px 1px 1px ${shade} / 0.08), 3px 8px 14px -6px ${shade} / 0.14), 14px 36px 64px -28px ${shade} / 0.3)`,

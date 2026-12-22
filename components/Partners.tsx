@@ -9,7 +9,7 @@ export default function Partners({ partners }: { partners: Partner[] }) {
       <h2 id="partners-title" className="font-body text-sm font-normal tracking-normal text-muted">
         Brands we work with
       </h2>
-      <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 border-t border-rule pt-6 font-display text-2xl font-light text-ink">
+      <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 border-t border-rule pt-6 font-display text-2xl font-normal text-ink">
         {partners.map((partner) => (
           <li key={partner.id}>{partner.name}</li>
         ))}

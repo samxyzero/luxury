@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="frame flex flex-1 flex-col justify-center gap-10 py-24">
-      <Link href="/" className="font-display text-2xl font-light text-ink no-underline">
+      <Link href="/" className="font-display text-2xl font-normal text-ink no-underline">
         Luxury Enterprises
       </Link>
       <hgroup className="flex flex-col gap-6 border-t border-ink pt-10">

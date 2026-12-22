@@ -34,11 +34,11 @@ export default function Reviews({ reviews, mapsUrl }: ReviewsProps) {
       </header>
 
       <figure data-reveal="up" className="step-1 mt-12 grid gap-10 border-t border-ink pt-10 sm:mt-16 lg:grid-cols-12 lg:gap-8 lg:pt-14">
-        <strong aria-hidden className="font-display text-8xl leading-none font-light text-accent lg:col-span-2">
+        <strong aria-hidden className="font-display text-8xl leading-none font-normal text-accent lg:col-span-2">
           &ldquo;
         </strong>
         <blockquote key={review.id} aria-live="polite" className="swap-in lg:col-span-9">
-          <p className="font-display text-3xl leading-snug font-light text-ink sm:text-4xl xl:text-5xl">{review.quote}</p>
+          <p className="font-display text-3xl leading-snug font-normal text-ink sm:text-4xl xl:text-5xl">{review.quote}</p>
         </blockquote>
         <figcaption className="flex flex-wrap items-center justify-between gap-6 lg:col-span-10 lg:col-start-3">
           <p key={review.id} className="swap-in flex flex-col text-sm">

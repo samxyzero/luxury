@@ -16,26 +16,29 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
-  --color-paper: oklch(94.5% 0.010 76);
-  --color-paper-2: oklch(91.8% 0.013 74);
-  --color-paper-3: oklch(88% 0.015 72);
-  --color-ink: oklch(19% 0.024 52);
-  --color-ink-2: oklch(31% 0.018 54);
-  --color-muted: oklch(47% 0.014 60);
-  --color-rule: oklch(81% 0.011 70);
-  --color-accent: oklch(36% 0.15 264);
-  --color-accent-ink: oklch(96% 0.008 76);
-  --color-focus: oklch(44% 0.17 264);
-  --color-card: oklch(97.6% 0.007 82);
-  --color-card-edge: oklch(86% 0.012 72);
-  --color-pencil: oklch(52% 0.010 62);
-  --font-display: var(--font-newsreader), Georgia, serif;
-  --font-body: var(--font-hanken), system-ui, sans-serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96% 0.007 250);
+  --color-paper-3: oklch(92.5% 0.010 250);
+  --color-ink: oklch(22% 0.05 262);
+  --color-ink-2: oklch(34% 0.04 262);
+  --color-muted: oklch(48% 0.03 258);
+  --color-rule: oklch(88% 0.012 255);
+  --color-accent: oklch(48% 0.10 75);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-focus: oklch(48% 0.14 262);
+  --color-card: oklch(100% 0 0);
+  --color-card-edge: oklch(90% 0.010 255);
+  --color-pencil: oklch(52% 0.02 258);
+  /* Navy and gold: the deep ground of the few dark bands, and the brass read on it. */
+  --color-band: oklch(27% 0.09 262);
+  --color-brass: oklch(76% 0.11 80);
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-karla), system-ui, sans-serif;
+  --font-sans: var(--font-karla), system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --radius-card: 0;
   --radius-pill: 3px;
-  --shadow-card: 0 0 0 1px oklch(30% 0.03 55 / 0.05), 0.5px 1px 1px oklch(30% 0.03 55 / 0.08), 3px 8px 14px -6px oklch(30% 0.03 55 / 0.14), 14px 36px 64px -28px oklch(30% 0.03 55 / 0.3);
+  --shadow-card: 0 0 0 1px oklch(25% 0.05 262 / 0.05), 0.5px 1px 1px oklch(25% 0.05 262 / 0.08), 3px 8px 14px -6px oklch(25% 0.05 262 / 0.14), 14px 36px 64px -28px oklch(25% 0.05 262 / 0.3);
   --tracking-display: -0.018em;
   --tracking-statement: -0.022em;
 }
@@ -50,13 +53,13 @@
   --color-gold: var(--color-accent);
   --color-gold-dim: var(--color-accent);
   --color-stone: var(--color-rule);
-  --color-stone-on-navy: oklch(94.5% 0.010 76 / 0.16);
+  --color-stone-on-navy: oklch(98.5% 0.004 250 / 0.16);
 
-  /* Paper read on the umber ground of the footer. */
-  --color-on-ink-2: oklch(94.5% 0.010 76 / 0.72);
-  --color-on-ink-rule: oklch(94.5% 0.010 76 / 0.18);
-  /* The footer ground: a deep graphite, cooler than the umber ink. */
-  --color-footer: oklch(24% 0.008 250);
+  /* Paper read on the navy bands and the footer. */
+  --color-on-ink-2: oklch(98.5% 0.004 250 / 0.74);
+  --color-on-ink-rule: oklch(98.5% 0.004 250 / 0.18);
+  /* The footer stands on the navy band ground. */
+  --color-footer: var(--color-band);
 }
 
 :root {
@@ -97,8 +100,8 @@
   --stain-4: oklch(68% 0.045 206);
   --rule-hair: 1px;
   --rule-head: 1px;
-  --display-weight: 300;
-  --statement-weight: 300;
+  --display-weight: 400;
+  --statement-weight: 400;
   --serif-small: 400;
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
