@@ -33,11 +33,11 @@ export default function Reviews({ reviews, mapsUrl }: ReviewsProps) {
         </a>
       </header>
 
-      <figure data-reveal="up" className="step-1 mt-12 grid gap-10 border-t border-ink pt-10 sm:mt-16 lg:grid-cols-12 lg:gap-8 lg:pt-14">
+      <figure data-reveal="up" className="step-1 mt-12 grid gap-10 border-t border-accent pt-10 sm:mt-16 lg:grid-cols-12 lg:gap-8 lg:pt-14">
         <strong aria-hidden className="font-display text-8xl leading-none font-normal text-accent lg:col-span-2">
           &ldquo;
         </strong>
-        <blockquote key={review.id} aria-live="polite" className="swap-in lg:col-span-9">
+        <blockquote key={review.id} className="swap-in lg:col-span-9">
           <p className="font-display text-3xl leading-snug font-normal text-ink sm:text-4xl xl:text-5xl">{review.quote}</p>
         </blockquote>
         <figcaption className="flex flex-wrap items-center justify-between gap-6 lg:col-span-10 lg:col-start-3">
@@ -49,7 +49,7 @@ export default function Reviews({ reviews, mapsUrl }: ReviewsProps) {
           </p>
           {reviews.length > 1 && (
             <p className="flex items-center gap-4">
-              <data value={index + 1} className="num text-sm text-muted">
+              <data value={index + 1} aria-live="polite" className="num text-sm text-muted">
                 {index + 1} of {reviews.length}
               </data>
               <button type="button" onClick={() => turn(-1)} aria-label="Previous review" className="round-button disabled:cursor-not-allowed disabled:opacity-40">

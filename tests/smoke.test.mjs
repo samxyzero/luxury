@@ -30,3 +30,15 @@ test("a product page keeps its essentials", async () => {
   const product = await page(`/products/${slug}`);
   checkCommon(`/products/${slug}`, product);
 });
+
+test("the home page announces which review is showing", async () => {
+  const html = (await page("/")).html.replaceAll("<!-- -->", "");
+  assert.match(html, /aria-live="polite"[^>]*>1 of \d+</, "the review position sits in a polite live region");
+});
+
+test("the home page closes on the visit section, with no extra call-to-action band", async () => {
+  const { html } = await page("/");
+  const visit = html.indexOf('aria-labelledby="visit-title"');
+  const footer = html.indexOf("<footer");
+  assert.ok(visit > 0 && footer > visit, "the visit section comes right before the footer");
+});

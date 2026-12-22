@@ -30,11 +30,12 @@ export default function Hero({ site }: { site: SiteSettings }) {
       </figure>
       <figure
         aria-hidden
-        className="absolute inset-0 -z-10 bg-ink/30 lg:hidden"
+        className="absolute inset-0 -z-10 bg-band/30 lg:hidden"
       />
 
       <section className="frame flex w-full flex-col justify-end gap-10 pt-32 pb-24 lg:pb-28">
         <article className="flex max-w-4xl flex-col gap-6">
+          <hr aria-hidden className="rise rise-1 w-16 border-t-2 border-brass" />
           <h1
             id="hero-title"
             className="rise rise-1 text-display max-w-none text-paper"
@@ -49,7 +50,7 @@ export default function Hero({ site }: { site: SiteSettings }) {
               href={quoteHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-solid"
+              className="btn btn-brass"
             >
               {hero.ctaPrimaryLabel}
             </a>

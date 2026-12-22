@@ -57,7 +57,7 @@ export default function TwoRanges({ homesImage, hotelsImage }: TwoRangesProps) {
                     className="photo -z-10 object-cover"
                   />
                 )}
-                <small className="text-sm text-on-ink-2">{side.label}</small>
+                <small className="flex items-center gap-3 text-sm text-on-ink-2"><hr aria-hidden className="w-8 border-brass" />{side.label}</small>
                 <strong className="max-w-md font-display text-3xl leading-tight font-normal text-paper sm:text-4xl">
                   {side.title}
                 </strong>
@@ -65,7 +65,7 @@ export default function TwoRanges({ homesImage, hotelsImage }: TwoRangesProps) {
                   <small className="max-w-xs text-sm text-on-ink-2">{side.line}</small>
                   <ArrowUpRight
                     aria-hidden
-                    className="size-11 shrink-0 rounded-full border border-on-ink-rule p-3 text-paper transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none"
+                    className="size-11 shrink-0 rounded-full border border-brass/60 p-3 text-paper transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:bg-brass group-hover:text-band motion-reduce:transition-none"
                   />
                 </p>
               </Link>

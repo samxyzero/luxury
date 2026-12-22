@@ -23,7 +23,7 @@ export default function Visit({ site }: { site: SiteSettings }) {
           </p>
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <li>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
                 <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
                 Get a Quote
               </a>
