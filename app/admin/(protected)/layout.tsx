@@ -49,7 +49,7 @@ export default async function ProtectedAdminLayout({
           <Link
             href="/"
             target="_blank"
-            className="label block text-paper/70 transition-colors duration-300 hover:text-gold"
+            className="label block text-paper/70 transition-colors duration-300 hover:text-paper"
           >
             View Site &#8599;
           </Link>

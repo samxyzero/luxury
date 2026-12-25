@@ -18,8 +18,12 @@ export function useQuoteList() {
 
 interface PinButtonProps {
   range: SavedRange;
-  /** `button` is the outlined control; `link` sits in a line of text. */
-  look?: "button" | "link";
+  /**
+   * `button` is the outlined control; `link` sits in a line of text;
+   * `photo` is a round paper button laid on a photograph, its words spoken
+   * through its label.
+   */
+  look?: "button" | "link" | "photo";
 }
 
 /**
@@ -40,6 +44,25 @@ export default function PinButton({ range, look = "button" }: PinButtonProps) {
     );
 
   const Icon = isPinned ? Check : Plus;
+
+  if (look === "photo") {
+    const label = isPinned ? `${range.name} is on your quote list` : `Add ${range.name} to quote list`;
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={isPinned}
+        aria-label={label}
+        disabled={!isReady || isFull}
+        title={isFull ? `A quote list holds ${QUOTE_LIST_LIMIT} ranges` : label}
+        className={`round-button shadow-card disabled:cursor-not-allowed disabled:opacity-60 ${
+          isPinned ? "border-ink bg-ink text-paper" : "border-card-edge bg-paper"
+        }`}
+      >
+        <Icon aria-hidden className="size-4" strokeWidth={1.5} />
+      </button>
+    );
+  }
 
   return (
     <button

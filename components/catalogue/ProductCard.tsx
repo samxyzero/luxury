@@ -18,9 +18,9 @@ interface ProductCardProps {
 }
 
 /**
- * A range in the catalogue: the photograph hung on a mat, its wall label (the
- * object in ink, what it is for in muted), a line of copy, and the two things
- * to do with it.
+ * A range in the catalogue: the photograph hung on a mat with a round pin in
+ * its corner for the quote list, its wall label (the object in ink, what it
+ * is for in muted), a line of copy, and the way into the range.
  */
 export default function ProductCard({
   product,
@@ -35,29 +35,42 @@ export default function ProductCard({
 
   return (
     <article data-reveal="up" className="flex flex-col gap-5">
-      <Link
-        href={`/products/${product.slug}`}
-        className="mat lean block"
-        tabIndex={-1}
-        aria-hidden
-      >
-        <ViewTransition
-          name={`range-photo-${product.slug}`}
-          share="morph"
-          default="none"
+      <figure className="relative">
+        <Link
+          href={`/products/${product.slug}`}
+          className="mat lean block"
+          tabIndex={-1}
+          aria-hidden
         >
-          <Image
-            src={product.image}
-            alt=""
-            width={640}
-            height={800}
-            sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
-            quality={75}
-            priority={isAboveFold}
-            className="photo aspect-4/5 w-full object-cover"
+          <ViewTransition
+            name={`range-photo-${product.slug}`}
+            share="morph"
+            default="none"
+          >
+            <Image
+              src={product.image}
+              alt=""
+              width={640}
+              height={800}
+              sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+              quality={75}
+              priority={isAboveFold}
+              className="photo aspect-4/5 w-full object-cover"
+            />
+          </ViewTransition>
+        </Link>
+        <figcaption className="absolute top-4 right-4">
+          <PinButton
+            look="photo"
+            range={{
+              slug: product.slug,
+              name: product.name,
+              category: product.category,
+              image: product.image,
+            }}
           />
-        </ViewTransition>
-      </Link>
+        </figcaption>
+      </figure>
       <header className="flex flex-col gap-1">
         <h3 className="text-xl sm:text-2xl">
           <Link href={`/products/${product.slug}`} className="quiet-link">
@@ -69,24 +82,15 @@ export default function ProductCard({
         </p>
         {product.basePrice != null && product.basePrice > 0 && (
           <p className="text-sm text-ink">
-            From <data value={product.basePrice} className="num">{formatPrice(product.basePrice, product.currency)}</data>
+            From <data value={product.basePrice / 100} className="num">{formatPrice(product.basePrice, product.currency)}</data>
           </p>
         )}
       </header>
       <p className="line-clamp-3 text-ink-2">{copy}</p>
-      <p className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <Link href={`/products/${product.slug}`} className="link">
+      <p className="mt-auto text-sm">
+        <Link href={`/products/${product.slug}`} className="link inline-flex min-h-11 items-center">
           View details
         </Link>
-        <PinButton
-          look="link"
-          range={{
-            slug: product.slug,
-            name: product.name,
-            category: product.category,
-            image: product.image,
-          }}
-        />
       </p>
     </article>
   );

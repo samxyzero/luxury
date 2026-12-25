@@ -59,7 +59,7 @@ export default function About({ about, stats, businessName }: AboutProps) {
           </figcaption>
         </figure>
 
-        <article className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+        <article className="flex flex-col gap-6 lg:col-span-7 lg:col-start-6">
           {about.body.map((paragraph, i) => (
             <p key={paragraph} className={i === 0 ? "text-lg text-ink" : "text-ink-2"}>
               {paragraph}

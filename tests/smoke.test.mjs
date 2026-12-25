@@ -48,7 +48,7 @@ test("a product page offers its own WhatsApp bar on phones instead of the floati
   const slug = catalogue.match(/href="\/products\/([a-z0-9-]+)"/)?.[1];
   const { html } = await page(`/products/${slug}`);
   assert.ok(html.includes('aria-label="Ask about this range"'), "the product page has the ask bar");
-  assert.ok(!html.includes('aria-label="Chat with us on WhatsApp"'), "the floating WhatsApp button is not on product pages");
+  assert.match(html, /aria-label="Chat with us on WhatsApp" class="[^"]*\bmax-lg:hidden\b/, "on product pages the floating button stands aside only below lg, where the ask bar is");
   const { html: home } = await page("/");
   assert.ok(home.includes('aria-label="Chat with us on WhatsApp"'), "the floating WhatsApp button stays everywhere else");
 });
@@ -77,4 +77,21 @@ test("the contact form keeps its labelled fields and the FAQ follows", async () 
   const { html } = await page("/contact");
   for (const label of ["Name", "Phone", "Email", "Message"]) assert.ok(html.includes(`>${label}<`), `the ${label} field keeps its label`);
   assert.ok(html.indexOf('id="faq-title"') > html.indexOf("Send a message"), "the FAQ follows the form");
+});
+
+test("the floating WhatsApp button draws its focus ring inside its own navy", async () => {
+  const { html } = await page("/");
+  const cls = html.match(/aria-label="Chat with us on WhatsApp" class="([^"]*)"/)?.[1] ?? "";
+  assert.match(cls, /\bon-band\b/, "the button takes the band's brass focus colour");
+  assert.match(cls, /focus-visible:-outline-offset-4/, "the ring is inset, so it sits on navy over any ground");
+});
+
+test("each catalogue card pins from a round button on its photograph", async () => {
+  const { html } = await page("/products");
+  assert.match(html, /<button[^>]*aria-label="Add [^"]+ to quote list"/, "the pin names the range it adds");
+});
+
+test("the about story gives the words seven columns and the photograph five", async () => {
+  const { html } = await page("/about");
+  assert.match(html, /<article class="[^"]*\blg:col-span-7\b/, "the story column spans seven");
 });

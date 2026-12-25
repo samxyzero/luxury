@@ -28,7 +28,6 @@
   --color-focus: oklch(48% 0.14 262);
   --color-card: oklch(99.6% 0.003 250);
   --color-card-edge: oklch(90% 0.010 255);
-  --color-pencil: oklch(52% 0.02 258);
   /* Navy and gold: the deep ground of the few dark bands, and the brass read on it. */
   --color-band: oklch(27% 0.09 262);
   --color-brass: oklch(76% 0.11 80);
@@ -91,10 +90,6 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
-  --stain-1: oklch(70% 0.075 14);
-  --stain-2: oklch(66% 0.055 132);
-  --stain-3: oklch(60% 0.080 58);
-  --stain-4: oklch(68% 0.045 206);
   --rule-hair: 1px;
   --rule-head: 1px;
   --display-weight: 400;
